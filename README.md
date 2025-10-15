@@ -1,31 +1,28 @@
-# TP Laravel
+# Projet Ciné-Hub
 
-Ce TP est vide.  
-Il sert juste à tester que l'environnement de développement est correctement configuré.  
-Il utilise Laravel 12, il est configuré pour utiliser une base de données PostgreSQL.
+## But du projet 
 
-Les fichiers :
-- `.env.example` : configuration de l'application
-- `Dockerfile` : configuration de l'image Docker (ou podman) pour un conteneur PHP
-- `docker-compose.yml` : configuration des services (PHP, PostgreSQL, Nginx)
-- `docker/nginx/nginx.conf` : configuration de Nginx
+Le but de ce projet est de faire une application web qui permet de gérer des films, les afficher, les lister, les modifier et les créer.
 
-Pour démarrer l'application, il faut copier le fichier `.env.example` en `.env` et modifier les paramètres de connexion à la base de données si nécessaire.
-Puis lancer la commande suivante :
-```bash
-podman-compose up -d --build
-```
-Ensuite, il faut installer les dépendances avec Composer :
-```bash
-podman-compose exec app composer install
-```
-Puis générer la clé de l'application :
-```bash
-podman-compose exec app php artisan key:generate
-```
-Enfin, il faut exécuter les migrations pour créer les tables dans la base de données :
-```bash
-podman-compose exec app php artisan migrate
-```
-L'application est ensuite accessible à l'adresse [http://localhost:8000](http://localhost:8000).
+## Technologies 
 
+- Laravel : gérer l'application web
+- Podman : executer l'app
+- PostgresSQL : le système de base de données 
+- TailwindCSS : le css qu'on utilise
+
+## Membres du projet
+
+- Shun Lembrez (Chef de projet)
+- Léo Leconte
+- Maxence Lawniczak
+- Nahel Delille
+
+## Répartition des tâches 
+
+| Membre            | Tâches                             |
+|-------------------|------------------------------------|
+| Shun Lembrez      | - layout des vues (navbar, footer) |
+| Léo Leconte       | - système de base de données       |
+| Maxence Lawniczak | - page statique présentation       |
+| Nahel Delille     | - README.md                        |
