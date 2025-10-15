@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Film;
 
 class FilmSeeder extends Seeder
 {
@@ -12,6 +12,7 @@ class FilmSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        // Génère 10 films factices
+        Film::factory()->count(10)->create();
     }
 }
