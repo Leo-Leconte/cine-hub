@@ -1,7 +1,5 @@
-@extends('layouts.app')
-
-@section('title', 'Contact')
-
-@section('content')
-    <h2 class="text-2xl font-semibold  mb-4">Page Contact</h2>
-@endsection
+<x-layout.app title="Contact">
+    <div class="text-center">
+        <h2 class="text-3xl font-bold mb-4">Bienvenue sur la page Contact</h2>
+    </div>
+</x-layout.app>

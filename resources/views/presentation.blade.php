@@ -1,7 +1,5 @@
-@extends('layouts.app')
-
-@section('title', 'Présentation')
-
-@section('content')
-    <h2 class="text-2xl font-semibold  mb-4">Page Présentation </h2>
-@endsection
+<x-layout.app title="Presentation">
+    <div class="text-center">
+        <h2 class="text-3xl font-bold mb-4">Bienvenue sur la page Presentation</h2>
+    </div>
+</x-layout.app>
