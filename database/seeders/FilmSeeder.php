@@ -12,7 +12,7 @@ class FilmSeeder extends Seeder
      */
     public function run(): void
     {
-        // Génère 10 films factices
+
         Film::factory()->count(10)->create();
     }
 }
