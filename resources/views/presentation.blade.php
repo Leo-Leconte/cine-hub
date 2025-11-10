@@ -18,12 +18,6 @@
             d’afficher leur liste et de filtrer les résultats selon un critère de recherche.
         </p>
 
-        <p class="text-gray-700 text-lg mb-6">
-            Ce projet met en pratique des compétences en <strong>développement web</strong>,
-            <strong>PHP orienté objet</strong>, <strong>gestion de base de données</strong>
-            et <strong>utilisation de Git / GitLab</strong> pour le travail en équipe.
-        </p>
-
         <p class="text-gray-600 italic">
             “CinéHub : une application simple pour explorer et gérer vos films.”
         </p>
