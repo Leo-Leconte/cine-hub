@@ -6,6 +6,14 @@
             <p class="text-gray-600">{{ $films->count() }} film(s) trouvé(s)</p>
         </div>
 
+        <!-- Création d'un film boutton -->
+        <div class="mt-4 md:mt-0">
+            <a href="{{ route('films.create') }}"
+               class="inline-block px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                + Ajouter un film
+            </a>
+        </div>
+
         <!-- Formulaire de filtre -->
         <form action="{{ route('films.index') }}">
             <div class="max-w-1/2 pl-10 mb-4 py-4 mt-4 flex items-center gap-3 border border-gray-200 pb-4 dark:border-gray-700 rounded-2xl">
