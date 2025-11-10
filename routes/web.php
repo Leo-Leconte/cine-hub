@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,3 +14,5 @@ Route::get('/presentation', function () {
 Route::get('/contact', function () {
     return view('statiques/contact');
 });
+
+Route::get('/films', [FilmController::class, 'index'])->name('films.index');
