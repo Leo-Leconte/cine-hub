@@ -126,5 +126,9 @@ class FilmController extends Controller
         return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
     }
 
-
+    public function show(Film $film) {
+        return view('films.details', [
+            'film' => $film
+        ]);
+    }
 }
