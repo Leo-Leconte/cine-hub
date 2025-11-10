@@ -15,7 +15,7 @@
 
                     <div class="flex items-center mb-6">
                         <span class="bg-yellow-400 text-gray-800 px-3 py-1 rounded-full text-lg font-bold">
-                            ⭐ {{ number_format($film->note, 1) }} / 10
+                            ⭐ {{ number_format($film->note, 1) }} / 5
                         </span>
                     </div>
 
