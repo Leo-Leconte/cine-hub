@@ -55,4 +55,10 @@ class FilmController extends Controller
             'films' => $films
         ]);
     }
+
+    public function show(Film $film) {
+        return view('films.details', [
+            'film' => $film
+        ]);
+    }
 }
