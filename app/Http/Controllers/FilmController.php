@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Film;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
 class FilmController extends Controller
@@ -56,9 +57,79 @@ class FilmController extends Controller
         ]);
     }
 
+    //ICI POUR CREER UN FILM
+    public function create()
+    {
+        // Affiche le formulaire de création d'un film
+        return view('films.create');
+    }
+
+    public function store(Request $request)
+    {
+        // Validation des données
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'date',
+            'synopsis' => 'string',
+            'duree' => 'integer',
+            'note' => 'numeric|min:0|max:5',
+            'media' => 'nullable|url',
+        ]);
+
+        // Création du film
+        Film::create([
+            'titre' => $request->input('titre'),
+            'date_sortie' => $request->input('date_sortie'),
+            'synopsis' => $request->input('synopsis'),
+            'duree' => $request->input('duree'),
+            'note' => $request->input('note'),
+            'media' => $request->input('media'),
+        ]);
+
+        // Redirection avec message de succès
+        return redirect()->route('films.index');
+    }
+
+    //ICI POUR MODIFIER UN FILM
+    public function edit($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.edit', compact('film'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        // Validation des données
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'nullable|date',
+            'synopsis' => 'nullable|string',
+            'duree' => 'nullable|integer',
+            'note' => 'nullable|numeric|min:0|max:5',
+            'media' => 'nullable|url',
+        ]);
+
+        // Récupération du film
+        $film = Film::findOrFail($id);
+
+        // Mise à jour des champs
+        $film->update([
+            'titre' => $request->input('titre'),
+            'date_sortie' => $request->input('date_sortie'),
+            'synopsis' => $request->input('synopsis'),
+            'duree' => $request->input('duree'),
+            'note' => $request->input('note'),
+            'media' => $request->input('media'),
+        ]);
+
+        // Redirection avec message de succès
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
+    }
+
     public function show(Film $film) {
         return view('films.details', [
             'film' => $film
         ]);
     }
+
 }

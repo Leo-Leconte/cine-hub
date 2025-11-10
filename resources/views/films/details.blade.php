@@ -29,12 +29,10 @@
                     <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
                         <div class="flex flex-wrap gap-6">
                             <div class="flex items-center text-lg text-gray-700 dark:text-gray-300">
-                                <svg class="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 <span class="font-medium">Durée :</span> <span class="ml-2 font-bold text-blue-600 dark:text-blue-400">{{ $film->duree }} min</span>
                             </div>
 
                             <div class="flex items-center text-lg text-gray-700 dark:text-gray-300">
-                                <svg class="w-5 h-5 mr-2 text-green-600 dark:text-green-400" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-4 14h.01M12 21h.01M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"></path></svg>
                                 <span class="font-medium">Sortie :</span> <span class="ml-2">{{ \Carbon\Carbon::parse($film->date_sortie)->format('d/m/Y') }}</span>
                             </div>
                         </div>
