@@ -24,7 +24,21 @@
                     class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 >
             </div>
-
+            <div>
+                <label for="subject-input" class="block text-sm font-medium text-gray-700">Sujet</label>
+                <input
+                    list="subject-suggestions"
+                    id="subject-input"
+                    name="subject"
+                    placeholder="Le sujet de votre message"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                >
+                <datalist id="subject-suggestions"> <option value="Question"></option>
+                    <option value="Suggestion"></option>
+                    <option value="Réclamation"></option>
+                    <option value="Autre"></option>
+                </datalist>
+            </div>
             <div>
                 <label for="message" class="block text-sm font-medium text-gray-700">Votre message</label>
                 <textarea
