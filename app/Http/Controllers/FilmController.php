@@ -126,5 +126,18 @@ class FilmController extends Controller
         return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
     }
 
+    //ICI SUPPRIMER UN FILM
+    public function destroy($id)
+    {
+        // Récupération du film
+        $film = Film::findOrFail($id);
 
+        // Suppression du film
+        $film->delete();
+
+        // Redirection avec un message de succès
+        return redirect()
+            ->route('films.index')
+            ->with('success', 'Le film a été supprimé avec succès.');
+    }
 }
