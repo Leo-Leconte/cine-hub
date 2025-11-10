@@ -1,31 +1,33 @@
-# TP Laravel
+# Projet Ciné-Hub
 
-Ce TP est vide.  
-Il sert juste à tester que l'environnement de développement est correctement configuré.  
-Il utilise Laravel 12, il est configuré pour utiliser une base de données PostgreSQL.
+## But du projet 
 
-Les fichiers :
-- `.env.example` : configuration de l'application
-- `Dockerfile` : configuration de l'image Docker (ou podman) pour un conteneur PHP
-- `docker-compose.yml` : configuration des services (PHP, PostgreSQL, Nginx)
-- `docker/nginx/nginx.conf` : configuration de Nginx
+Le but de ce projet est de faire une application web qui permet de gérer des films, les afficher, les lister, les modifier et les créer.
 
-Pour démarrer l'application, il faut copier le fichier `.env.example` en `.env` et modifier les paramètres de connexion à la base de données si nécessaire.
-Puis lancer la commande suivante :
-```bash
-podman-compose up -d --build
-```
-Ensuite, il faut installer les dépendances avec Composer :
-```bash
-podman-compose exec app composer install
-```
-Puis générer la clé de l'application :
-```bash
-podman-compose exec app php artisan key:generate
-```
-Enfin, il faut exécuter les migrations pour créer les tables dans la base de données :
-```bash
-podman-compose exec app php artisan migrate
-```
-L'application est ensuite accessible à l'adresse [http://localhost:8000](http://localhost:8000).
+## Technologies 
 
+- Laravel : gérer l'application web
+- Podman : executer l'app
+- PostgresSQL : le système de base de données
+- TailwindCSS : le css qu'on utilise
+- Node : exécuter le css dans un container à part
+
+## Membres du projet
+
+- Shun Lembrez (Chef de projet)
+- Léo Leconte
+- Maxence Lawniczak
+- Nahel Delille
+
+## Répartition des tâches 
+
+### Jalon 1 : Base du projet 
+
+| Membre            | Tâches                                                                                            | Ticket en lien        |
+|-------------------|---------------------------------------------------------------------------------------------------|-----------------------|
+| Shun Lembrez      | Ajout de node à podman, Structure du projet améliorée, FilmController(afficher la liste des film) | #2, #8, #10, #11, #12 |
+| Léo Leconte       | Système de base , Page statique d'accueil                                                         | #5, #6                |
+| Maxence Lawniczak | Page statique de contact                                                                          | #4                    |
+| Nahel Delille     | Maintenir le readme.md, Page statique de présentation                                             | #3, #7, #9            |
+
+### Jalon 2 : CRUD
