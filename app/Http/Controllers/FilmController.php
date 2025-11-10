@@ -57,6 +57,7 @@ class FilmController extends Controller
         ]);
     }
 
+    //ICI POUR CREER UN FILM
     public function create()
     {
         // Affiche le formulaire de création d'un film
@@ -89,6 +90,41 @@ class FilmController extends Controller
         return redirect()->route('films.index');
     }
 
+    //ICI POUR MODIFIER UN FILM
+    public function edit($id)
+    {
+        $film = Film::findOrFail($id);
+        return view('films.edit', compact('film'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        // Validation des données
+        $request->validate([
+            'titre' => 'required|string|max:255',
+            'date_sortie' => 'nullable|date',
+            'synopsis' => 'nullable|string',
+            'duree' => 'nullable|integer',
+            'note' => 'nullable|numeric|min:0|max:5',
+            'media' => 'nullable|url',
+        ]);
+
+        // Récupération du film
+        $film = Film::findOrFail($id);
+
+        // Mise à jour des champs
+        $film->update([
+            'titre' => $request->input('titre'),
+            'date_sortie' => $request->input('date_sortie'),
+            'synopsis' => $request->input('synopsis'),
+            'duree' => $request->input('duree'),
+            'note' => $request->input('note'),
+            'media' => $request->input('media'),
+        ]);
+
+        // Redirection avec message de succès
+        return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
+    }
 
 
 }
