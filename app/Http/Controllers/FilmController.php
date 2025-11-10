@@ -131,5 +131,4 @@ class FilmController extends Controller
             'film' => $film
         ]);
     }
-
 }
