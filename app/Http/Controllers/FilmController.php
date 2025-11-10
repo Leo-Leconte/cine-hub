@@ -140,7 +140,10 @@ class FilmController extends Controller
             ->route('films.index')
             ->with('success', 'Le film a été supprimé avec succès.');
 
-    public function show(Film $film) {
+    }
+
+    public function show(Film $film)
+    {
         return view('films.details', [
             'film' => $film
         ]);
