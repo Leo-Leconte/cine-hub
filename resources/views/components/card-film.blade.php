@@ -35,7 +35,7 @@
 
         <!-- Boutons d'action -->
         <div class="flex justify-between mt-auto space-x-2 pt-3 border-t border-gray-200 dark:border-gray-700">
-            <a href="{{ route('films.show', $film->id) }}"
+            <a href="{{ route('films.show', $film) }}"
                class="flex-1 text-center px-3 py-2 bg-gray-200 text-gray-800 rounded-lg text-sm font-medium hover:bg-gray-300 transition">
                 Afficher
             </a>
