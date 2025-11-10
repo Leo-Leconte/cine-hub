@@ -15,7 +15,5 @@ Route::get('/contact', function () {
     return view('statiques/contact');
 });
 
-Route::resource('films', FilmController::class);
-
 // Ca genère automatiquement 7 routes (index, create, store, show, edit, update, destroy) en utilisant
 Route::resource('films', FilmController::class);
