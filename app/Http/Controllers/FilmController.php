@@ -86,8 +86,8 @@ class FilmController extends Controller
             'media' => $request->input('media'),
         ]);
 
-        // Redirection avec message de succès
-        return redirect()->route('films.index');
+        // Redirection AVEC message de succès
+        return redirect()->route('films.index')->with('success', 'Le film a été créé avec succès.');
     }
 
     //ICI POUR MODIFIER UN FILM

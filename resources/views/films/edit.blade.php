@@ -17,45 +17,63 @@
             @csrf
             @method('PUT')
 
-            <div>
+            <div @error('titre') class="border border-red-500 rounded-lg p-2" @enderror>
                 <label for="titre" class="block font-semibold">Titre</label>
                 <input type="text" name="titre" id="titre"
                        value="{{ old('titre', $film->titre) }}"
                        class="w-full border rounded-lg p-2" required>
+                @error('titre')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
-            <div>
+            <div @error('date_sortie') class="border border-red-500 rounded-lg p-2" @enderror>
                 <label for="date_sortie" class="block font-semibold">Date de sortie</label>
                 <input type="date" name="date_sortie" id="date_sortie"
                        value="{{ old('date_sortie', $film->date_sortie) }}"
                        class="w-full border rounded-lg p-2">
+                @error('date_sortie')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
-            <div>
+            <div @error('synopsis') class="border border-red-500 rounded-lg p-2" @enderror>
                 <label for="synopsis" class="block font-semibold">Synopsis</label>
                 <textarea name="synopsis" id="synopsis" rows="3"
                           class="w-full border rounded-lg p-2">{{ old('synopsis', $film->synopsis) }}</textarea>
+                @error('synopsis')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
-            <div>
+            <div @error('duree') class="border border-red-500 rounded-lg p-2" @enderror>
                 <label for="duree" class="block font-semibold">Durée (en minutes)</label>
                 <input type="number" name="duree" id="duree"
                        value="{{ old('duree', $film->duree) }}"
                        class="w-full border rounded-lg p-2">
+                @error('duree')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
-            <div>
+            <div @error('note') class="border border-red-500 rounded-lg p-2" @enderror>
                 <label for="note" class="block font-semibold">Note</label>
                 <input type="number" step="0.1" name="note" id="note"
                        value="{{ old('note', $film->note) }}"
                        class="w-full border rounded-lg p-2">
+                @error('note')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
-            <div>
+            <div @error('media') class="border border-red-500 rounded-lg p-2" @enderror>
                 <label for="media" class="block font-semibold">Affiche (URL)</label>
                 <input type="url" name="media" id="media"
                        value="{{ old('media', $film->media) }}"
                        class="w-full border rounded-lg p-2">
+                @error('media')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="text-center">
