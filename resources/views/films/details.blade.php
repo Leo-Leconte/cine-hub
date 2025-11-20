@@ -3,11 +3,16 @@
         <div class="bg-white dark:bg-gray-800 shadow-xl rounded-lg overflow-hidden">
             <div class="md:flex">
                 <div class="md:flex-shrink-0">
-                    <div class="h-80 w-full object-cover md:w-64 bg-gray-300 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 text-xl font-semibold">
-                        [Image du Film]
-                    </div>
+                    @if($film->media)
+                        <img class="h-80 w-full object-cover md:w-64"
+                             src="{{ $film->media }}"
+                             alt="Affiche du film {{ $film->titre }}">
+                    @else
+                        <div class="h-80 w-full object-cover md:w-64 bg-gray-300 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 text-xl font-semibold">
+                            [Image non disponible]
+                        </div>
+                    @endif
                 </div>
-
                 <div class="p-8 flex-1">
                     <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
                         {{ $film->titre }}
