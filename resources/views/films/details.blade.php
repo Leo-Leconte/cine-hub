@@ -8,9 +8,9 @@
                              src="{{ $film->media }}"
                              alt="Affiche du film {{ $film->titre }}">
                     @else
-                        <div class="h-80 w-full object-cover md:w-64 bg-gray-300 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 text-xl font-semibold">
-                            [Image non disponible]
-                        </div>
+                        <img class="h-80 w-full object-cover md:w-64"
+                             src="https://picsum.photos/id/100/300/400"
+                             alt="Affiche d'un placeholder">
                     @endif
                 </div>
                 <div class="p-8 flex-1">
