@@ -1,38 +1,66 @@
 <x-layout.app title="Films">
     <div class="container mx-auto px-4 py-8">
-        <!-- Titre de la page -->
         <div class="text-center mb-8">
             <h1 class="text-4xl font-bold text-gray-800 mb-2">{{ $titre }}</h1>
             <p class="text-gray-600">{{ $films->count() }} film(s) trouvé(s)</p>
         </div>
 
-        <!-- Formulaire de filtre -->
-        <form action="{{ route('films.index') }}">
-            <div class="max-w-1/2 pl-10 mb-4 py-4 mt-4 flex items-center gap-3 border border-gray-200 pb-4 dark:border-gray-700 rounded-2xl">
-                <label for="duree" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
-                    Durée :
-                </label>
-                <select
-                    name="duree"
-                    id="duree"
-                    class="mt-0.5 w-10rem rounded border-gray-300 shadow-sm sm:text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white"
-                >
-                    <option value="All">Toutes</option>
-                    @foreach($categories as $key => $label)
-                        <option value="{{ $key }}" @selected($duree === $key)>
-                            {{ $label }}
-                        </option>
-                    @endforeach
-                </select>
+        <div class="mb-6">
+            <a href="{{ route('films.create') }}"
+               class="inline-block px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                + Ajouter un film
+            </a>
+        </div>
+
+        <form action="{{ route('films.index') }}" method="GET">
+            <div class="w-full p-4 mt-4 mb-8 flex flex-col md:flex-row items-center gap-4 border border-gray-200 bg-white shadow-md rounded-lg dark:bg-gray-800 dark:border-gray-700">
+
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <label for="titre" class="shrink-0 text-sm font-medium text-gray-700 dark:text-gray-200">
+                        Titre :
+                    </label>
+                    <input
+                        type="text"
+                        name="titre"
+                        id="titre"
+                        placeholder="Rechercher par titre..."
+                        value="{{ $titreFilter ?? '' }}"
+                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                    >
+                </div>
+
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <label for="duree" class="shrink-0 text-sm font-medium text-gray-700 dark:text-gray-200">
+                        Durée :
+                    </label>
+                    <select
+                        name="duree"
+                        id="duree"
+                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                    >
+                        <option value="All">Toutes</option>
+                        @foreach($categories as $key => $label)
+                            <option value="{{ $key }}" @selected($duree === $key)>
+                                {{ $label }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <button type="submit"
-                        class="inline-flex items-center justify-center border align-middle select-none font-sans font-medium text-center transition-all ease-in disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed focus:shadow-none text-sm py-2 px-4 shadow-sm bg-transparent relative text-stone-700 hover:text-stone-700 border-stone-500 hover:bg-transparent duration-150 hover:border-stone-600 rounded-full hover:opacity-60 hover:shadow-none"
-                >
+                        class="w-full md:w-auto px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-150 shadow-sm">
                     Filtrer
                 </button>
+
+                @if(($titreFilter ?? false) || $duree != 'All')
+                    <a href="{{ route('films.index', ['duree' => 'All', 'titre' => '']) }}"
+                       class="w-full md:w-auto text-center text-sm px-4 py-2 text-red-600 font-medium border border-red-300 rounded-md hover:bg-red-50 transition duration-150">
+                        Réinitialiser
+                    </a>
+                @endif
             </div>
         </form>
 
-        <!-- Liste des films -->
         @if($films->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($films as $film)
@@ -40,10 +68,9 @@
                 @endforeach
             </div>
         @else
-            <!-- Message si aucun film -->
             <div class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
                 <p class="mt-4 text-gray-500 dark:text-gray-400 text-lg">
-                    Aucun film trouvé pour cette durée.
+                    Aucun film trouvé correspondant aux critères.
                 </p>
                 <a href="{{ route('films.index') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-700 font-medium">
                     Voir tous les films

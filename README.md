@@ -31,3 +31,9 @@ Le but de ce projet est de faire une application web qui permet de gérer des fi
 | Nahel Delille     | Maintenir le readme.md, Page statique de présentation                                             | #3, #7, #9            |
 
 ### Jalon 2 : CRUD
+| Membre            | Tâches                                                                                                             | Ticket en lien |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|----------------|
+| Shun Lembrez      | Gestion des erreurs et validation des données.Affichage du résultat à chaque opération| #18, #19       |
+| Léo Leconte       | Créer les routes pour les opérations CRUD. Modification de la table FILMS et des routes. Modification du README    | #13, #14, #22  |
+| Maxence Lawniczak | Développement des vues. Affichage de l'affiche du film                                                             | #16, #17       |
+| Nahel Delille     | Mettre en place le contrôleur pour gérer les requêtes. Développement des vues. Critere de selection selon les titres | #17, #15, #20  |
