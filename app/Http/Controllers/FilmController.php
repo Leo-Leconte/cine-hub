@@ -74,7 +74,28 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'required|numeric|min:0|max:5',
             'media' => 'nullable|url',
-        ]);
+        ],
+            [
+                // Messages génériques
+                '*.required' => 'Le champ :attribute est obligatoire.',
+                '*.integer' => 'Le champ :attribute doit être un nombre entier.',
+                '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
+                '*.numeric' => 'Le champ :attribute doit être un nombre.',
+                '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
+                '*.min' => 'Le champ :attribute doit être au moins de :min.',
+
+                //Message spécifique
+                'date_sortie.required' => 'La date de sortie est obligatoire.',
+                'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
+
+                'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
+
+                'note.min' => 'La note doit être supérieure ou égale à :min.',
+                'note.max' => 'La note ne peut pas dépasser :max.',
+
+                'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
+            ]
+        );
 
         // Création du film
         Film::create([
@@ -107,7 +128,28 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'required|numeric|min:0|max:5',
             'media' => 'nullable|url',
-        ]);
+        ],
+            [
+                // Messages génériques
+                '*.required' => 'Le champ :attribute est obligatoire.',
+                '*.integer' => 'Le champ :attribute doit être un nombre entier.',
+                '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
+                '*.numeric' => 'Le champ :attribute doit être un nombre.',
+                '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
+                '*.min' => 'Le champ :attribute doit être au moins de :min.',
+
+                //Message spécifique
+                'date_sortie.required' => 'La date de sortie est obligatoire.',
+                'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
+
+                'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
+
+                'note.min' => 'La note doit être supérieure ou égale à :min.',
+                'note.max' => 'La note ne peut pas dépasser :max.',
+
+                'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
+            ]
+        );
 
         // Récupération du film
         $film = Film::findOrFail($id);
