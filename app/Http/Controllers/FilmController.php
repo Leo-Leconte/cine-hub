@@ -12,6 +12,7 @@ class FilmController extends Controller
     {
         $query = Film::query();
         $duree = request()->input('duree', null);
+        $titreFilter = request()->input('titre');
         $dureeCookie = request()->cookie('duree', null);
 
         // Déterminer la durée
@@ -25,6 +26,11 @@ class FilmController extends Controller
 
         // Mettre à jour le cookie
         Cookie::queue('duree', $duree, 10);
+
+        if ($titreFilter) {
+            // where...LIKE pour rechercher le terme n'importe où dans le titre
+            $query->where('titre', 'LIKE', '%' . $titreFilter . '%');
+        }
 
         // Récupérer les films
         if ($duree != 'All') {
@@ -53,7 +59,8 @@ class FilmController extends Controller
             'titre' => "Liste des films",
             'duree' => $duree,
             'categories' => $categories,
-            'films' => $films
+            'films' => $films,
+            'titreFilter' => $titreFilter
         ]);
     }
 
