@@ -69,10 +69,10 @@ class FilmController extends Controller
         // Validation des données
         $request->validate([
             'titre' => 'required|string|max:255',
-            'date_sortie' => 'date',
-            'synopsis' => 'string',
-            'duree' => 'integer',
-            'note' => 'numeric|min:0|max:5',
+            'date_sortie' => 'nullable|date',
+            'synopsis' => 'nullable|string',
+            'duree' => 'nullable|integer|min:1',
+            'note' => 'nullable|numeric|min:0|max:5',
             'media' => 'nullable|url',
         ]);
 
@@ -104,7 +104,7 @@ class FilmController extends Controller
             'titre' => 'required|string|max:255',
             'date_sortie' => 'nullable|date',
             'synopsis' => 'nullable|string',
-            'duree' => 'nullable|integer',
+            'duree' => 'nullable|integer|min:1',
             'note' => 'nullable|numeric|min:0|max:5',
             'media' => 'nullable|url',
         ]);
