@@ -6,6 +6,7 @@ use App\Models\Film;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
+
 class FilmController extends Controller
 {
     public function index()
