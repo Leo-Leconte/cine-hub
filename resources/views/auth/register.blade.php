@@ -33,29 +33,36 @@
 
             {{-- CHAMP UNIQUE NAME (Nom d'utilisateur) --}}
             <div>
-                <x-label for="name" value="Nom d'utilisateur" />
-                <x-input id="name" type="text" name="name" :value="old('name')" required autofocus />
-                @error('name') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
+                <x-label for="nom" value="Nom" />
+                <x-input id="nom" type="text" name="nom" :value="old('nom')" />
+                @error('nom') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Champ Prénom --}}
+            <div class="mt-4">
+                <x-label for="prenom" value="Prénom" />
+                <x-input id="prenom" type="text" name="prenom" :value="old('prenom')"  />
+                @error('prenom') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
             </div>
 
             {{-- Champ Email --}}
             <div class="mt-4">
                 <x-label for="email" value="Adresse mail" />
-                <x-input id="email" type="email" name="email" :value="old('email')" required />
+                <x-input id="email" type="email" name="email" :value="old('email')"  />
                 @error('email') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
             </div>
 
             {{-- Champ Mot de passe --}}
             <div class="mt-4">
                 <x-label for="password" value="Mot de passe" />
-                <x-input id="password" type="password" name="password" required />
+                <x-input id="password" type="password" name="password" />
                 @error('password') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
             </div>
 
             {{-- Champ Confirmation du Mot de passe --}}
             <div class="mt-4">
                 <x-label for="password_confirmation" value="Confirmer le mot de passe" />
-                <x-input id="password_confirmation" type="password" name="password_confirmation" required />
+                <x-input id="password_confirmation" type="password" name="password_confirmation" />
             </div>
 
             <button type="submit"
