@@ -33,9 +33,16 @@
 
             {{-- CHAMP UNIQUE NAME (Nom d'utilisateur) --}}
             <div>
-                <x-label for="name" value="Nom d'utilisateur" />
-                <x-input id="name" type="text" name="name" :value="old('name')" required autofocus />
-                @error('name') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
+                <x-label for="nom" value="Nom" />
+                <x-input id="nom" type="text" name="nom" :value="old('nom')" required autofocus />
+                @error('nom') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Champ Prénom --}}
+            <div class="mt-4">
+                <x-label for="prenom" value="Prénom" />
+                <x-input id="prenom" type="text" name="prenom" :value="old('prenom')" required />
+                @error('prenom') <p class="text-red-500 text-xs italic mt-1">{{ $message }}</p> @enderror
             </div>
 
             {{-- Champ Email --}}
