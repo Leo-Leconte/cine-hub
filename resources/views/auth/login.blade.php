@@ -1,4 +1,4 @@
-<x-layout.app>
+<x-layout.guest>
 
     <div class="mx-auto max-w-xl">
         <div
@@ -66,4 +66,4 @@
             </div>
         </div>
     </div>
-</x-layout.app>
+</x-layout.guest>
