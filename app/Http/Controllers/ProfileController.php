@@ -28,7 +28,6 @@ class ProfileController extends Controller
 
     /**
      * Met à jour le profil de l'utilisateur.
-     * Gère la requête PATCH vers '/profil'.
      */
     public function update(Request $request)
     {
@@ -37,11 +36,10 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'prenom' => ['required', 'string', 'max:255'],
             'nom' => ['required', 'string', 'max:255'],
-            // La règle 'unique' doit exclure l'email actuel de l'utilisateur
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
         ]);
 
-        $user->name = $validated['prenom'] . ' ' . $validated['nom']; // Mettre à jour 'name' si vous le souhaitez
+        $user->name = $validated['prenom'] . ' ' . $validated['nom'];
         $user->email = $validated['email'];
 
         $user->save();
