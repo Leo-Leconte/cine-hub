@@ -1,5 +1,6 @@
 <nav class="flex items-center space-x-4 ">
     <a href="{{ url('/') }}" class="text-blue-200 hover:underline">Accueil</a>
+    <a href="{{ url('/films') }}" class="text-blue-200 hover:underline">Films</a>
     <a href="{{ url('/presentation') }}" class="text-blue-200 hover:underline">Présentation</a>
     <a href="{{ url('/contact') }}" class="text-blue-200 hover:underline">Contact</a>
     @guest()
