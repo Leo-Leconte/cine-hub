@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,6 +14,25 @@ Route::get('/presentation', function () {
 
 Route::get('/contact', function () {
     return view('statiques/contact');
+});
+
+Route::get('/profil', function () {
+    return view('users/show');
+});
+
+Route::get('/edit', function () {
+    return view('users/edit');
+});
+
+Route::middleware('auth')->group(function () {
+    // Affichage du profil
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+
+    // Affichage du formulaire de modification
+    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+
+    // Traitement de la modification (méthode PATCH !)
+    Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 // Ca genère automatiquement 7 routes (index, create, store, show, edit, update, destroy) en utilisant
