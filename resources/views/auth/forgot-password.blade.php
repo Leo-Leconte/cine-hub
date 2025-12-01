@@ -44,12 +44,10 @@
                 @error('email') <p class="text-red-400 text-xs italic mt-1">{{ $message }}</p> @enderror
             </div>
 
-            <div class="pt-4">
-                <button type="submit"
-                        class="w-full py-3 px-4 font-bold rounded-full text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
-                    Envoyer le lien de réinitialisation
-                </button>
-            </div>
+            <button type="submit"
+                    class="w-full py-3 px-4 font-bold rounded-lg text-white bg-red-600 hover:bg-blue-700 transition duration-300 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                NOT IMPLEMENTED YET
+            </button>
 
             {{-- --- Lien de retour à la connexion (Style sombre) --- --}}
             <div class="mt-6 text-center">
