@@ -39,8 +39,8 @@
             </div>
 
             <button type="submit"
-                    class="w-full py-3 px-4 font-bold rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition duration-300 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
-                Envoyer le lien de réinitialisation
+                    class="w-full py-3 px-4 font-bold rounded-lg text-white bg-red-600 hover:bg-blue-700 transition duration-300 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                NOT IMPLEMENTED YET
             </button>
 
             {{-- --- Lien de retour à la connexion --- --}}
