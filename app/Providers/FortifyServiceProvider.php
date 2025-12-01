@@ -14,6 +14,10 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
 
+// 1. Importez les interfaces de Fortify nécessaires pour les vues de réinitialisation
+use Laravel\Fortify\Contracts\RequestPasswordResetLinkViewResponse;
+use Laravel\Fortify\Contracts\ResetPasswordViewResponse;
+
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
@@ -34,6 +38,32 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
+
+        // 2. Ajoutez les liaisons pour les vues de mot de passe (Q1.8)
+
+        // A. Liaison pour la vue "Mot de passe oublié" (/forgot-password)
+        $this->app->instance(
+            RequestPasswordResetLinkViewResponse::class,
+            new class implements RequestPasswordResetLinkViewResponse {
+                public function toResponse($request)
+                {
+                    // Retourne la vue personnalisée pour le formulaire de demande
+                    return view('auth.forgot-password');
+                }
+            }
+        );
+
+        // B. Liaison pour la vue de "Réinitialisation du mot de passe" (/reset-password/{token})
+        $this->app->instance(
+            ResetPasswordViewResponse::class,
+            new class implements ResetPasswordViewResponse {
+                public function toResponse($request)
+                {
+                    // Retourne la vue personnalisée pour le formulaire de réinitialisation
+                    return view('auth.reset-password', ['request' => $request]);
+                }
+            }
+        );
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
