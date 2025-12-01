@@ -37,3 +37,11 @@ Le but de ce projet est de faire une application web qui permet de gérer des fi
 | Léo Leconte       | Créer les routes pour les opérations CRUD. Modification de la table FILMS et des routes. Modification du README    | #13, #14, #22  |
 | Maxence Lawniczak | Développement des vues. Affichage de l'affiche du film                                                             | #16, #17       |
 | Nahel Delille     | Mettre en place le contrôleur pour gérer les requêtes. Développement des vues. Critere de selection selon les titres | #17, #15, #20  |
+
+### Jalon 3 : Accès sécurisé au projet
+| Membre            | Tâches                                                                           | Ticket en lien  |
+|-------------------|----------------------------------------------------------------------------------|-----------------|
+| Shun Lembrez      | (SWERC) Mail en cours , Gestion erreur                                           | x               |
+| Léo Leconte       | Champs name divisé en nom prenom , Mail en cours                                 | #25             |
+| Maxence Lawniczak | Vue forgot mdp reset mdp , style , profil utilisateur , formulaire de navigation | #24 #26 #30     |
+| Nahel Delille     | import de fortify , config , passwordnotification                                | #23 #28 #29 #32 |
