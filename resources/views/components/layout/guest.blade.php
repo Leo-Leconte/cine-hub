@@ -7,7 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-white dark:bg-white text-gray-800 dark:text-gray-800 min-h-screen flex items-center justify-center">
+<body class="bg-linear-to-t from-black to-gray-900  text-gray-100 min-h-screen flex flex-col">
 
 <div class="w-full max-w-md mx-auto p-6">
     @if (session('success'))
