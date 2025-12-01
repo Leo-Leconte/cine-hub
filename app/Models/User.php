@@ -51,6 +51,6 @@ class User extends Authenticatable
     public function sendPasswordResetNotification($token)
     {
         // Envoie la notification personnalisée (ça lui donne le jeton si besoin^^)
-        $this->notify(new PasswordResetNotification($token));
+        $this->notify(new CustomResetPasswordNotification($token));
     }
 }
