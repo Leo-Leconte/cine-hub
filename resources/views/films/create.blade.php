@@ -1,5 +1,5 @@
 <x-layout.app title="Créer un film">
-    <div class="flex flex-col items-center justify-center min-h-screen bg-gray-100 px-4 py-10">
+    <div class="flex flex-col items-center justify-center min-h-screen px-4 py-10">
         <h1 class="text-3xl font-bold mb-6">Ajouter un nouveau film</h1>
 
         @if ($errors->any())
