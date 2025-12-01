@@ -35,5 +35,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
+// Ces actions n'ont pas besoin d'être connectées (index et show).
+Route::resource('films', FilmController::class)->only(['index', 'show']);
+
+
+// Toutes les actions dans ce groupe nécessitent d'être AUTHENTIFIE (middleware 'auth').
+Route::middleware(['auth'])->group(function () {
+    Route::resource('films', FilmController::class)->except(['index', 'show']);
+});
+
 // Ca genère automatiquement 7 routes (index, create, store, show, edit, update, destroy) en utilisant
 Route::resource('films', FilmController::class);
