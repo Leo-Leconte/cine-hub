@@ -2,21 +2,26 @@
 
     <div class="py-10">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-xl">
 
-                {{-- Carte du Profil --}}
-                <div class="p-6 sm:p-10 bg-white border-b border-gray-200">
+            {{-- Conteneur principal: Style sombre, coins arrondis, ombre stylisée --}}
+            <div class="bg-gray-900/90 backdrop-blur-sm shadow-2xl shadow-indigo-500/10 sm:rounded-xl border border-gray-700 overflow-hidden">
+
+                {{-- Carte du Profil (Contenu) --}}
+                <div class="p-6 sm:p-10 bg-gray-900/50 border-b border-gray-700">
 
                     {{-- En-tête du Profil --}}
-                    <div class="flex items-center space-x-4 border-b pb-6 mb-6">
-                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl font-bold border-2 border-blue-500 shadow-md">
+                    <div class="flex items-center space-x-4 border-b border-indigo-700/50 pb-6 mb-6">
+
+                        {{-- Avatar --}}
+                        <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center text-white text-2xl font-bold border-4 border-indigo-500 shadow-xl shadow-indigo-500/50">
                             {{ substr(Auth::user()->name, 0, 1) }}
                         </div>
+
                         <div>
-                            <h1 class="text-3xl font-extrabold text-gray-900">
+                            <h1 class="text-3xl font-extrabold text-white">
                                 {{ Auth::user()->name }}
                             </h1>
-                            <p class="text-sm text-gray-500">Membre depuis {{ Auth::user()->created_at->isoFormat('LL') }}</p>
+                            <p class="text-sm text-gray-400">Membre depuis <span class="text-indigo-400">{{ Auth::user()->created_at->isoFormat('LL') }}</span></p>
                         </div>
                     </div>
 
@@ -28,16 +33,16 @@
 
                             {{-- Nom --}}
                             <div>
-                                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Nom complet</p>
-                                <p class="mt-1 text-lg text-gray-800 p-2 bg-gray-50 rounded-md border border-gray-200">
+                                <p class="text-sm font-semibold text-indigo-400 uppercase tracking-wider">Nom complet</p>
+                                <p class="mt-1 text-lg text-white p-3 bg-gray-800 rounded-lg border border-gray-700">
                                     {{ Auth::user()->name }}
                                 </p>
                             </div>
 
                             {{-- E-mail --}}
                             <div>
-                                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Adresse E-mail</p>
-                                <p class="mt-1 text-lg text-gray-800 p-2 bg-gray-50 rounded-md border border-gray-200">
+                                <p class="text-sm font-semibold text-indigo-400 uppercase tracking-wider">Adresse E-mail</p>
+                                <p class="mt-1 text-lg text-white p-3 bg-gray-800 rounded-lg border border-gray-700">
                                     {{ Auth::user()->email }}
                                 </p>
                             </div>
@@ -45,8 +50,8 @@
 
                         {{-- Date d'inscription --}}
                         <div>
-                            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Date d'inscription</p>
-                            <p class="mt-1 text-lg text-gray-800 p-2 bg-gray-50 rounded-md border border-gray-200">
+                            <p class="text-sm font-semibold text-indigo-400 uppercase tracking-wider">Date d'inscription</p>
+                            <p class="mt-1 text-lg text-white p-3 bg-gray-800 rounded-lg border border-gray-700">
                                 {{ Auth::user()->created_at->isoFormat('dddd Do MMMM YYYY') }}
                             </p>
                         </div>
@@ -55,9 +60,9 @@
                 </div>
 
                 {{-- Section Actions --}}
-                <div class="p-6 sm:px-10 py-6 bg-gray-50 flex justify-end">
+                <div class="p-6 sm:px-10 py-6 bg-gray-800 flex justify-end">
                     <a href="{{ url('/edit') }}"
-                       class="px-5 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition duration-150 ease-in-out shadow-md">
+                       class="px-6 py-2 border border-transparent text-base font-bold rounded-full text-white bg-indigo-600 hover:bg-indigo-700 transition duration-150 ease-in-out transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
                         Modifier le Profil
                     </a>
                 </div>

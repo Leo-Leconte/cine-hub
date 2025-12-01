@@ -1,7 +1,7 @@
 <x-layout.app title="Films">
     <div class="container mx-auto px-4 py-8">
         <div class="text-center mb-8">
-            <h1 class="text-4xl font-bold text-gray-800 mb-2">{{ $titre }}</h1>
+            <h1 class="text-4xl font-bold text-white mb-2">{{ $titre }}</h1>
             <p class="text-gray-600">{{ $films->count() }} film(s) trouvé(s)</p>
         </div>
 

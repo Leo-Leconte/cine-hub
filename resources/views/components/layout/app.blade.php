@@ -6,7 +6,7 @@
     <title>{{ $title ?? 'Gestion des tâches' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+<body class="bg-linear-to-t from-black to-gray-900  text-gray-100 min-h-screen flex flex-col">
 
 <x-header/>
 
