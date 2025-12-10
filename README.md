@@ -45,3 +45,12 @@ Le but de ce projet est de faire une application web qui permet de gérer des fi
 | Léo Leconte       | Champs name divisé en nom prenom , Mail en cours                                 | #25             |
 | Maxence Lawniczak | Vue forgot mdp reset mdp , style , profil utilisateur , formulaire de navigation | #24 #26 #30     |
 | Nahel Delille     | import de fortify , config , passwordnotification                                | #23 #28 #29 #32 |
+
+
+### Jalon 4 : Contrôle des accès au projet
+| Membre            | Tâches                                                               | Ticket en lien |
+|-------------------|----------------------------------------------------------------------|----------------|
+| Shun Lembrez      | Gestion des films , policy                                           | #36            |
+| Léo Leconte       | Création d'une gate, gestion des rôles et perms (middleware)         | #34 #35        |
+| Maxence Lawniczak | Gestion des utilisateurs                                             | #37            |
+| Nahel Delille     | Adaptation des tables existantes et création de la table commentaire | #33            |
