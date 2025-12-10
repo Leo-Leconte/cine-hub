@@ -13,6 +13,8 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 
 // 1. Importez les interfaces de Fortify nécessaires pour les vues de réinitialisation
 use Laravel\Fortify\Contracts\RequestPasswordResetLinkViewResponse;
@@ -81,5 +83,21 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::registerView(function () {
             return view('auth.register');
         });
+
+        Fortify::requestPasswordResetLinkView(function () {
+            return app(PasswordResetLinkController::class)->create();
+        });
+        Fortify::resetPasswordView(function ($request) {
+            return app(NewPasswordController::class)->create($request);
+        });
+
+        Fortify::requestPasswordResetLinkView(function () {
+            return view('auth.forgot-password');
+        });
+
+        Fortify::resetPasswordView(function ($request) {
+            return view('auth.reset-password', ['request' => $request]);
+        });
+
     }
 }
