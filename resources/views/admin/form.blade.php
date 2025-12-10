@@ -1,7 +1,7 @@
 @php
     // Détermine si on est en mode édition ou création
     $isEdit = isset($user);
-    $action = $isEdit ? route('users.update', $user) : route('users.store');
+    $action = $isEdit ? route('admin.users.update', $user) : route('admin.users.store');
     $method = $isEdit ? 'PUT' : 'POST';
 @endphp
 
@@ -30,21 +30,6 @@
             <option value="admin" {{ old('role', $user->role ?? '') === 'admin' ? 'selected' : '' }} class="bg-gray-800">Administrateur</option>
         </select>
         @error('role') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
-    </div>
-
-    <div>
-        <label for="password" class="block text-sm font-medium text-gray-300 mb-1">
-            Mot de passe @if($isEdit) <span class="text-gray-500 text-xs">Mot de passe</span> @endif
-        </label>
-        <input type="password" id="password" name="password"
-               class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-3 text-white placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500" @if(!$isEdit) required @endif>
-        @error('password') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
-    </div>
-
-    <div>
-        <label for="password_confirmation" class="block text-sm font-medium text-gray-300 mb-1">Confirmer le mot de passe</label>
-        <input type="password" id="password_confirmation" name="password_confirmation"
-               class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-3 text-white focus:ring-indigo-500 focus:border-indigo-500" @if(!$isEdit) required @endif>
     </div>
 
     <div class="flex justify-end pt-4">

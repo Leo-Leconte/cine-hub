@@ -6,6 +6,7 @@ use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\RoleMiddleware;
 
 // Routes Publiques (Anonyme, User, Gestionnaire, Admin)
 
@@ -29,25 +30,8 @@ Route::get('/films', [FilmController::class, 'index'])->name('films.index');
 Route::resource('films', FilmController::class);
 // Routes Authentifiées (User, Gestionnaire, Admin)
 
-
-Route::middleware('auth')->group(function () {
-    // Routes de Profil
-    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
-    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
-});
-
-
-// Routes Détails des Films (rôle minimum 'user')
-////Permet de voir les détails d'un film (et plus tard de commenter/noter)
-
-
 Route::middleware(['auth', 'role:user'])->group(function () {
-    // Affichage des détails d'un film
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
-
-    // La route films.resource 'show' est maintenant ici.
-    // La route pour commenter/noter sera ajoutée ici.
 });
 
 Route::middleware('auth')->group(function () {
@@ -73,8 +57,6 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
     ->middleware(['guest'])
     ->name('password.store');
 
-// Routes Gestionnaire (Gestionnaire, Admin)
-// Gestion complète du CRUD des films
 
 Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
     // Routes spécifiques pour la gestion des films (Create, Store, Edit, Update, Destroy)
@@ -87,11 +69,18 @@ Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
 
 });
 
+Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
+    Route::prefix('admin/users')->name('admin.users.')->group(function () {
+        // Liste des utilisateurs
+        Route::get('/', [UserController::class, 'index'])->name('index'); // admin.users.index
 
-// Routes Administrateur (Admin)
-// Gestion des utilisateurs
+        // Création
+        Route::get('/create', [UserController::class, 'create'])->name('create'); // admin.users.create
+        Route::post('/', [UserController::class, 'store'])->name('store'); // admin.users.store
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
+        // Édition
+        Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit'); // admin.users.edit
+        Route::put('/{user}', [UserController::class, 'update'])->name('update'); // admin.users.update
+        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy'); // admin.users.destroy
+    });
 });
-
-// J'ai du créer les routes manuellement (index, show, create, store, edit, update, destroy) pour pouvoir appliquer un middleware différent à chaque niveau de permission.

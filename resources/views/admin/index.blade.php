@@ -9,7 +9,8 @@
             <div class="bg-red-900/50 border border-red-700 text-red-300 px-4 py-3 rounded-md mb-6 shadow-sm">{{ session('error') }}</div>
         @endif
 
-        <a href="{{ route('users.create') }}" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition mb-6 inline-block shadow-md">
+        {{-- CORRECTION 1 : users.create devient admin.users.create --}}
+        <a href="{{ route('admin.users.create') }}" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition mb-6 inline-block shadow-md">
             + Ajouter un utilisateur
         </a>
 
@@ -38,9 +39,11 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">{{ $user->created_at->format('d/m/Y') }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium flex space-x-3">
-                            <a href="{{ route('users.edit', $user) }}" class="text-indigo-400 hover:text-indigo-300 transition">Modifier</a>
+                            {{-- CORRECTION 2 : users.edit devient admin.users.edit --}}
+                            <a href="{{ route('admin.users.edit', $user) }}" class="text-indigo-400 hover:text-indigo-300 transition">Modifier</a>
 
-                            <form action="{{ route('users.destroy', $user) }}" method="POST" class="inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ? Cette action est irréversible.');">
+                            {{-- CORRECTION 3 : users.destroy devient admin.users.destroy --}}
+                            <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ? Cette action est irréversible.');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-400 hover:text-red-300 transition">Supprimer</button>

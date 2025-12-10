@@ -19,12 +19,14 @@ class UserController extends Controller
     // Affiche le formulaire de création
     // app/Http/Controllers/UserController.php
 
+    // app/Http/Controllers/UserController.php
+
     public function create()
     {
         $user = new \App\Models\User();
-
-        return view('users.create', compact('user'));
+        return view('admin.create', compact('user'));
     }
+
     // Stocke un nouvel utilisateur
     public function store(Request $request)
     {
@@ -42,7 +44,7 @@ class UserController extends Controller
             'role' => $request->role,
         ]);
 
-        return redirect()->route('admin.index')->with('success', 'Utilisateur créé avec succès.');
+        return redirect()->route('admin.users.index')->with('success', 'Utilisateur créé avec succès.');
     }
 
     // Affiche le formulaire d'édition
@@ -71,7 +73,7 @@ class UserController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('admin.index')->with('success', 'Utilisateur mis à jour avec succès.');
+        return redirect()->route('admin.users.index')->with('success', 'Utilisateur mis à jour avec succès.');
     }
 
     // Supprime l'utilisateur
@@ -79,11 +81,11 @@ class UserController extends Controller
     {
         // Optionnel: Empêcher la suppression du dernier administrateur ou de l'utilisateur connecté
         if (auth()->user()->id === $user->id) {
-            return redirect()->route('admin.index')->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+            return redirect()->route('admin.users.index')->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
         }
 
         $user->delete();
 
-        return redirect()->route('admin.index')->with('success', 'Utilisateur supprimé avec succès.');
+        return redirect()->route('admin.users.index')->with('success', 'Utilisateur supprimé avec succès.');
     }
 }
