@@ -2,38 +2,38 @@
 
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('statiques/accueil');
-});
+})->name('accueil');
 
 Route::get('/presentation', function () {
     return view('statiques/presentation');
-});
+})->name('presentation');
 
 Route::get('/contact', function () {
     return view('statiques/contact');
-});
+})->name('contact');
 
-Route::get('/profil', function () {
-    return view('users/show');
-});
-
-Route::get('/edit', function () {
-    return view('users/edit');
-});
+Route::resource('films', FilmController::class);
 
 Route::middleware('auth')->group(function () {
-    // Affichage du profil
-    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
 
-    // Affichage du formulaire de modification
-    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profil.show');
 
-    // Traitement de la modification (méthode PATCH !)
-    Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profil.edit');
+
+    Route::patch('/profil', [ProfileController::class, 'update'])->name('profil.update');
 });
 
-// Ca genère automatiquement 7 routes (index, create, store, show, edit, update, destroy) en utilisant
-Route::resource('films', FilmController::class);
+// --- Routes d'Administration Protégées ---
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::prefix('admin')->group(function () {
+        Route::name('admin.')->group(function () {
+
+            Route::resource('users', UserController::class);
+        });
+    });
+});

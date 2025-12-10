@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User; // Assurez-vous d'importer le modèle User
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+
+class UserController extends Controller
+{
+    // Affiche la liste des utilisateurs
+    public function index()
+    {
+        $users = User::paginate(10);
+        return view('admin.index', compact('users'));
+    }
+
+    // Affiche le formulaire de création
+    // app/Http/Controllers/UserController.php
+
+    public function create()
+    {
+        $user = new \App\Models\User();
+
+        return view('users.create', compact('user'));
+    }
+    // Stocke un nouvel utilisateur
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|in:admin,user', // Validation du rôle
+        ]);
+
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => $request->role,
+        ]);
+
+        return redirect()->route('admin.index')->with('success', 'Utilisateur créé avec succès.');
+    }
+
+    // Affiche le formulaire d'édition
+    public function edit(User $user)
+    {
+        return view('admin.edit', compact('user'));
+    }
+
+    // Met à jour l'utilisateur
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            // L'email doit être unique SAUF pour l'utilisateur actuel
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            // Le mot de passe n'est requis que s'il est rempli
+            'password' => 'nullable|string|min:8|confirmed',
+            'role' => 'required|in:admin,user',
+        ]);
+
+        $data = $request->only('name', 'email', 'role');
+
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+
+        $user->update($data);
+
+        return redirect()->route('admin.index')->with('success', 'Utilisateur mis à jour avec succès.');
+    }
+
+    // Supprime l'utilisateur
+    public function destroy(User $user)
+    {
+        // Optionnel: Empêcher la suppression du dernier administrateur ou de l'utilisateur connecté
+        if (auth()->user()->id === $user->id) {
+            return redirect()->route('admin.index')->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+        }
+
+        $user->delete();
+
+        return redirect()->route('admin.index')->with('success', 'Utilisateur supprimé avec succès.');
+    }
+}
