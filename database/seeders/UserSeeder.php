@@ -3,9 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User; // Assurez-vous d'importer votre modèle User
+use App\Models\User;
 
 class UserSeeder extends Seeder
 {
@@ -18,14 +17,24 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Admin Admin',
             'email' => 'admin@cinehub.fr',
-            'password' => 'AdminAdmin' // Mot de passe crypté
+            'password' => Hash::make('AdminAdmin'), // mot de passe hashé
+            'role' => 'admin',
         ]);
 
-        // 2. Création d'un utilisateur standard
+        // 2. Création d'un gestionnaire
+        User::create([
+            'name' => 'Gestionnaire Test',
+            'email' => 'gestionnaire@cinehub.fr',
+            'password' => Hash::make('GestionGestion'),
+            'role' => 'gestionnaire',
+        ]);
+
+        // 3. Création d'un utilisateur standard
         User::create([
             'name' => 'Nahel Delille',
             'email' => 'nahel.delille1507@gmail.com',
-            'password' => 'NahelNahel'
+            'password' => Hash::make('NahelNahel'),
+            'role' => 'user',
         ]);
     }
 }
