@@ -20,9 +20,9 @@ class FilmSeeder extends Seeder
             Commentaire::create([
                 'user_id' => $users->random()->id,
                 'film_id' => $film->id,
-                'content' => 'Super film !',
-                'note' => rand(2, 5),
-                'statut' => 'valide',
+                'content' => 'Super film !', // Correction ici
+                'note' => rand(1, 5),        // si note existe
+                'statut' => 'valide',        // si statut existe
             ]);
         }
     }
