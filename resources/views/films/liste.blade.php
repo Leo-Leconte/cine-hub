@@ -6,7 +6,7 @@
         </div>
 
         <div class="mb-6">
-            @can('create', App\Models\Film::class)
+            @can('create-film')
                 <a href="{{ route('films.create') }}"
                    class="inline-block px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
                     + Ajouter un film

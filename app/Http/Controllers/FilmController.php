@@ -69,16 +69,16 @@ class FilmController extends Controller
     //ICI POUR CREER UN FILM
     public function create()
     {
-        // Vérifie si l'utilisateur a la permission de créer
-        $this->authorize('create', Film::class);
+        // Vérifie si l'utilisateur a la permission de créer via le Gate
+        Gate::authorize('create-film');
         // Affiche le formulaire de création d'un film
         return view('films.create');
     }
 
     public function store(Request $request)
     {
-        // Vérifie si l'utilisateur a la permission de stocker (créer)
-        $this->authorize('create', Film::class);
+        // Vérifie si l'utilisateur a la permission de stocker (créer) via le Gate
+        Gate::authorize('create-film');
         // Validation des données
         $request->validate([
             'titre' => 'required|string|max:255',
@@ -128,7 +128,8 @@ class FilmController extends Controller
     public function edit($id)
     {
         $film = Film::findOrFail($id);
-        $this->authorize('update', $film);
+        // Vérifie si l'utilisateur a la permission de modifier via le Gate
+        Gate::authorize('update-film');
         return view('films.edit', compact('film'));
     }
 
@@ -168,7 +169,8 @@ class FilmController extends Controller
         // Récupération du film
         $film = Film::findOrFail($id);
 
-        $this->authorize('update', $film);
+        // Vérifie si l'utilisateur a la permission de modifier via le Gate
+        Gate::authorize('update-film');
 
         // Mise à jour des champs
         $film->update([
@@ -190,7 +192,8 @@ class FilmController extends Controller
         // Récupération du film
         $film = Film::findOrFail($id);
 
-        $this->authorize('delete', $film);
+        // Vérifie si l'utilisateur a la permission de supprimer via le Gate
+        Gate::authorize('delete-film');
 
         // Suppression du film
         $film->delete();
@@ -204,7 +207,7 @@ class FilmController extends Controller
 
     public function show(Film $film)
     {
-        $this->authorize('view', $film);
+        Gate::authorize('view-film');
         return view('films.details', [
             'film' => $film
         ]);
