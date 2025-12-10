@@ -30,14 +30,12 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profil.update');
 });
 
-// --- Routes d'Administration Protégées ---
 Route::middleware(['auth', 'admin'])->group(function () {
-    Route::prefix('admin')->group(function () {
-        Route::name('admin.')->group(function () {
+    Route::get('/admin', [UserController::class, 'show'])->name('admin.index');
 
-            Route::resource('users', UserController::class);
-        });
-    });
+    Route::get('/admin/edit', [UserController::class, 'edit'])->name('admin.edit');
+
+    Route::patch('/admin', [UserController::class, 'update'])->name('admin.update');
 });
 
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
