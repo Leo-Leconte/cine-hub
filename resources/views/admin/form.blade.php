@@ -26,7 +26,8 @@
     <div>
         <label for="role" class="block text-sm font-medium text-gray-300 mb-1">Rôle</label>
         <select id="role" name="role" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-3 text-white focus:ring-indigo-500 focus:border-indigo-500" required>
-            <option value="user" {{ old('role', $user->role ?? '') === 'user' ? 'selected' : '' }} class="bg-gray-800">Utilisateur standard</option>
+            <option value="user" {{ old('role', $user->role ?? '') === 'user' ? 'selected' : '' }} class="bg-gray-800">Utilisateur</option>
+            <option value="gestionnaire" {{ old('role', $user->role ?? '') === 'gestionnaire' ? 'selected' : '' }} class="bg-gray-800">Gestionnaire</option>
             <option value="admin" {{ old('role', $user->role ?? '') === 'admin' ? 'selected' : '' }} class="bg-gray-800">Administrateur</option>
         </select>
         @error('role') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Gestion des tâches' }}</title>
+    <link rel="icon" type="image/png" href="{{Storage::url('iconSite.png')}}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-linear-to-t from-black to-gray-900  text-gray-100 min-h-screen flex flex-col">

@@ -7,9 +7,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\RoleMiddleware;
-
-// Routes Publiques (Anonyme, User, Gestionnaire, Admin)
-
+use App\Http\Controllers\MediaController;
 
 Route::get('/', function () {
     return view('statiques/accueil');
@@ -23,12 +21,10 @@ Route::get('/contact', function () {
     return view('statiques/contact');
 })->name('contact');
 
-// La route index de films est publique
 Route::get('/films', [FilmController::class, 'index'])->name('films.index');
 
 
 Route::resource('films', FilmController::class);
-// Routes Authentifiées (User, Gestionnaire, Admin)
 
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
@@ -42,7 +38,6 @@ Route::middleware('auth')->group(function () {
 
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
-
 
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])
     ->middleware(['guest'])
@@ -58,35 +53,36 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
     ->name('password.store');
 
 Route::middleware('auth')->group(function () {
-
-    // --- Routes de Profil ---
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
-
-    // --- Détails des Films (Show) ---
-    // Tous les utilisateurs connectés peuvent accéder à cette page.
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
 });
 
 Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
-
-    // Utilisation de Route::resource pour générer toutes les routes de CRUD
     Route::resource('films', FilmController::class)->except(['index', 'show']);
 });
 
 Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
     Route::prefix('admin/users')->name('admin.users.')->group(function () {
+
         // Liste des utilisateurs
-        Route::get('/', [UserController::class, 'index'])->name('index'); // admin.users.index
+        Route::get('/', [UserController::class, 'index'])->name('index');
 
         // Création
-        Route::get('/create', [UserController::class, 'create'])->name('create'); // admin.users.create
-        Route::post('/', [UserController::class, 'store'])->name('store'); // admin.users.store
+        Route::get('/create', [UserController::class, 'create'])->name('create');
+        Route::post('/', [UserController::class, 'store'])->name('store');
 
         // Édition
-        Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit'); // admin.users.edit
-        Route::put('/{user}', [UserController::class, 'update'])->name('update'); // admin.users.update
-        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy'); // admin.users.destroy
+        Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
+        Route::put('/{user}', [UserController::class, 'update'])->name('update');
+        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
     });
 });
+
+//Routes pour gérer les actions liées aux médias
+Route::middleware(['auth'])->prefix('medias') ->group(function () {
+    Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+    Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
+});
+
