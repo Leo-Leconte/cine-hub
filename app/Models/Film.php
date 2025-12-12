@@ -31,14 +31,7 @@ class Film extends Model
      */
     public function medias(): HasMany
     {
-        // J'ai besoin de spécifier 'media' au singulier ici, car ta table s'appelle 'media' car elle s'appelle pas medias donc laravel est lourd
         return $this->hasMany(Media::class, 'film_id', 'id');
-
-        // CORRECTION PLUS SIMPLE :
-        return $this->hasMany(Media::class, 'film_id');
-
-        // MAIS LA VRAIE CAUSE EST SOUVENT LA PIVOT TABLE DANS LE BELONGS-TO, ASSURONS-NOUS QUE MEDIA.PHP EST AUSSI CORRECT
-        // Si tu as utilisé le Modèle que je t'ai donné, c'est déjà bon.
     }
 
     /**
