@@ -18,28 +18,14 @@ class Film extends Model
         'note',
     ];
 
-    /**
-     * Relation OneToMany : un film peut avoir plusieurs commentaires
-     */
     public function commentaires(): HasMany
     {
         return $this->hasMany(Commentaire::class);
     }
 
-    /**
-     * Relation OneToMany : un film peut avoir plusieurs médias
-     */
     public function medias(): HasMany
     {
         return $this->hasMany(Media::class, 'film_id', 'id');
-    }
-
-    /**
-     * Accesseur pour obtenir l'affiche (le premier média associé)
-     */
-    public function getAfficheAttribute(): ?Media
-    {
-        return $this->medias()->first();
     }
 
     public function genres()
@@ -51,5 +37,36 @@ class Film extends Model
     {
         return $this->belongsToMany(Acteur::class, 'participe')
             ->withPivot('role', 'note');
+    }
+
+    // --- NOUVEAUX ACCESSEURS DE MÉDIAS (CORRIGÉS) ---
+
+    /**
+     * Helper pour trouver un média par son type (ex: 'image/', 'video/').
+     */
+    protected function getMediaByType(string $prefixeType): ?Media
+    {
+        // On cherche le premier média dont le 'type' commence par la chaîne donnée
+        return $this->medias()
+            ->where('type', 'like', $prefixeType . '%')
+            ->first();
+    }
+
+    /**
+     * Accesseur pour obtenir l'affiche (le premier média qui est une image).
+     */
+    public function getAfficheAttribute(): ?Media
+    {
+        // Cherche le premier type qui commence par 'image/'
+        return $this->getMediaByType('image/');
+    }
+
+    /**
+     * Accesseur pour obtenir la bande annonce (le premier média qui est une vidéo).
+     */
+    public function getBandeAnnonceAttribute(): ?Media
+    {
+        // Cherche le premier type qui commence par 'video/'
+        return $this->getMediaByType('video/');
     }
 }
