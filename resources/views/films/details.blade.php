@@ -1,18 +1,19 @@
-<x-layout.app title="Détails">
+<x-layout.app title="Détails du film">
     <div class="container mx-auto px-4 py-12">
         <div class="bg-white dark:bg-gray-800 shadow-xl rounded-lg overflow-hidden">
             <div class="md:flex">
                 <div class="md:flex-shrink-0">
-                    @if($film->media)
-                        <img class="h-80 w-full object-cover md:w-64"
-                             src="{{ $film->media }}"
+                    @if($film->affiche)
+                        <img class="h-80 w-full object-contain md:w-64"
+                             src="{{ $film->affiche->full_url }}"
                              alt="Affiche du film {{ $film->titre }}">
                     @else
-                        <img class="h-80 w-full object-cover md:w-64"
+                        <img class="h-80 w-full object-contain md:w-64"
                              src="https://picsum.photos/id/100/300/400"
                              alt="Affiche d'un placeholder">
                     @endif
                 </div>
+
                 <div class="p-8 flex-1">
                     <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
                         {{ $film->titre }}
@@ -45,6 +46,45 @@
                 </div>
             </div>
         </div>
+
+        @if($film->bande_annonce)
+            <div class="mt-12 bg-white dark:bg-gray-800 shadow-xl rounded-lg p-6">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4 border-b pb-2">Bande-Annonce</h2>
+                <div class="aspect-w-16 aspect-h-9 w-full">
+
+                    @if (Str::contains($film->bande_annonce->url, ['youtube.com', 'youtu.be']))
+                        {{-- Cas 1 : Lien YouTube (on utilise un iframe) --}}
+                        <iframe class="w-full h-96 rounded-lg"
+                                src="{{ $film->bande_annonce->full_url }}"
+                                title="Bande-annonce de {{ $film->titre }}"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                    @else
+                        {{-- Cas 2 : Fichier vidéo local (on utilise la balise <video>) --}}
+                        <video controls class="w-full h-96 rounded-lg">
+                            <source src="{{ $film->bande_annonce->full_url }}" type="{{ $film->bande_annonce->type }}">
+                            Votre navigateur ne supporte pas la balise vidéo.
+                        </video>
+                    @endif
+                </div>
+            </div>
+        @endif
+
+        @if($film->media_secondaire)
+            <div class="mt-12 bg-white dark:bg-gray-800 shadow-xl rounded-lg p-6">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4 border-b pb-2">Média Secondaire ({{ $film->media_secondaire->description ?: 'Document' }})</h2>
+                <a href="{{ $film->media_secondaire->full_url }}"
+                   target="_blank"
+                   class="text-lg text-blue-500 hover:text-blue-700 underline flex items-center"
+                   title="Ouvrir le média secondaire">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    Cliquer ici pour télécharger/voir le document ({{ $film->media_secondaire->type }})
+                </a>
+            </div>
+        @endif
 
         <div class="mt-8 text-center">
             <a href="{{ route('films.index') }}"
