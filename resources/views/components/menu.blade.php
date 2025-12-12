@@ -28,7 +28,7 @@
             </button>
             <div x-show="open" @click.away="open = false"
                  class="absolute right-0 mt-2 w-48 bg-blue-950 border text-blue-200 border-blue-200 rounded-md shadow-lg z-10">
-                <a href="{{ route('profil.show') }}" class="block px-4 py-2 text-blue-200 hover:bg-blue-200 hover:text-blue-950">Profil</a>
+                <a href="{{ route('profile.show') }}" class="block px-4 py-2 text-blue-200 hover:bg-blue-200 hover:text-blue-950">Profil</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="w-full text-left px-4 py-2 hover:bg-blue-200 hover:text-blue-950"><i

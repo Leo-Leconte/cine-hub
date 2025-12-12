@@ -29,7 +29,6 @@ Route::get('/films', [FilmController::class, 'index'])->name('films.index');
 
 Route::resource('films', FilmController::class);
 // Routes Authentifiées (User, Gestionnaire, Admin)
-<<<<<<< HEAD
 
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
@@ -37,11 +36,11 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/profil', [ProfileController::class, 'show'])->name('profil.show');
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
 
-    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profil.edit');
+    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
 
-    Route::patch('/profil', [ProfileController::class, 'update'])->name('profil.update');
+    Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 
@@ -58,9 +57,6 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
     ->middleware(['guest'])
     ->name('password.store');
 
-
-=======
-// Ce groupe nécessite d'être connecté.
 Route::middleware('auth')->group(function () {
 
     // --- Routes de Profil ---
@@ -73,8 +69,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/films/{film}', [FilmController::class, 'show'])->name('films.show');
 });
 
-// Ce groupe est accessible par les rôles 'gestionnaire' et 'admin'
->>>>>>> 7d75a043cc5af6202899d25a92a61349e1d8aabe
 Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
 
     // Utilisation de Route::resource pour générer toutes les routes de CRUD
@@ -86,7 +80,6 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
         // Liste des utilisateurs
         Route::get('/', [UserController::class, 'index'])->name('index'); // admin.users.index
 
-<<<<<<< HEAD
         // Création
         Route::get('/create', [UserController::class, 'create'])->name('create'); // admin.users.create
         Route::post('/', [UserController::class, 'store'])->name('store'); // admin.users.store
@@ -97,6 +90,3 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy'); // admin.users.destroy
     });
 });
-=======
-
->>>>>>> 7d75a043cc5af6202899d25a92a61349e1d8aabe
