@@ -19,7 +19,6 @@ class MediaSeeder extends Seeder
         $films = Film::all();
 
         if ($films->isEmpty()) {
-            $this->command->info('Attention : Aucun film trouvé. Veuillez exécuter d\'abord le FilmSeeder.');
             return;
         }
 
@@ -28,7 +27,5 @@ class MediaSeeder extends Seeder
                 'film_id' => $film->id,
             ]);
         });
-
-        $this->command->info('Base de données peuplée avec des médias de test.');
     }
 }
