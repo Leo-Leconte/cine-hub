@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Film;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
@@ -14,7 +15,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        //
+        Film::class => \App\Policies\FilmPolicy::class
     ];
 
     /**
@@ -22,12 +23,28 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Ajout de la Porte (Gate) pour l'administrateur
-        Gate::before(function (User $user, string $ability) {
-            if ($user->role === 'admin') {
+        // Définition du BEFORE Gate (pour l'admin)
+        Gate::before(function (?User $user, string $ability) {
+            // Vérifie si l'utilisateur est authentifié ET si son rôle est 'admin'
+            if ($user && $user->role === 'admin') {
                 return true;
             }
             return null;
         });
+
+        // Gate: view-film (pour la route 'show')
+        Gate::define('view-film', function (?User $user) {
+            // Un utilisateur DOIT être connecté pour voir le détail du film
+            return $user !== null;
+        });
+
+        // Gate: create-film, update-film, delete-film
+        $gestionnaireOnly = function (User $user) {
+            return $user->role === 'gestionnaire';
+        };
+
+        Gate::define('create-film', $gestionnaireOnly);
+        Gate::define('update-film', $gestionnaireOnly);
+        Gate::define('delete-film', $gestionnaireOnly);
     }
 }
