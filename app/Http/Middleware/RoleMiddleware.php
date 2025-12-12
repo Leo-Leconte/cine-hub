@@ -37,7 +37,7 @@ class RoleMiddleware
         if (! in_array($user->role, $roles)) {
             // L'utilisateur n'a pas le rôle requis
             return redirect()
-                ->route('/') // Redirection vers la page d'accueil
+                ->route('films') // Redirection vers la page des films
                 ->with('error', 'Vous n\'avez pas les permissions nécessaires pour accéder à cette page.');
         }
 

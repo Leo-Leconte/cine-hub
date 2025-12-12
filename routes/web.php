@@ -5,9 +5,9 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\MediaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\RoleMiddleware;
-use App\Http\Controllers\MediaController;
 
 Route::get('/', function () {
     return view('statiques/accueil');
@@ -60,6 +60,15 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
+
+    // --- DÉBUT MODIFICATION POUR LA GESTION DES MÉDIAS (Partie 1.1) ---
+    // Les gestionnaires ont le droit d'uploader et de supprimer les médias associés aux films
+    Route::prefix('medias')->group(function () {
+        Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+        Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
+    });
+
+    // Utilisation de Route::resource pour générer toutes les routes de CRUD
     Route::resource('films', FilmController::class)->except(['index', 'show']);
 });
 
