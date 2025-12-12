@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
@@ -30,11 +31,19 @@ class UserController extends Controller
     // Stocke un nouvel utilisateur
     public function store(Request $request)
     {
+
+        // 1. Restriction de la création du rôle 'admin' pour les non-admins
+        if (! Gate::allows('update-user-role') && $request->role === 'admin') {
+            // update-user-role est notre Gate qui vérifie si l'utilisateur est 'admin'
+            abort(403, 'Seul un administrateur peut créer un utilisateur avec le rôle administrateur.');
+        }
+
+        // 2. Validation mise à jour (inclure 'gestionnaire' dans la liste des rôles valides)
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|in:admin,user',
+            'role' => 'required|in:admin,gestionnaire,user', // Assurez-vous que 'gestionnaire' est valide
         ]);
 
         User::create([
@@ -56,13 +65,20 @@ class UserController extends Controller
     // Met à jour l'utilisateur
     public function update(Request $request, User $user)
     {
+        // On vérifie si le rôle soumis est différent du rôle actuel de l'utilisateur
+        if ($request->role !== $user->role) {
+            // Si le rôle change ET l'utilisateur connecté n'est PAS un admin (utilise notre Gate)
+            if (! Gate::allows('update-user-role')) {
+                abort(403, 'Seul un administrateur peut modifier le rôle des utilisateurs.');
+            }
+        }
+
+        // 2. Validation mise à jour (inclure 'gestionnaire' et 'in' pour la liste des rôles valides)
         $request->validate([
             'name' => 'required|string|max:255',
-            // L'email doit être unique SAUF pour l'utilisateur actuel
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
-            // Le mot de passe n'est requis que s'il est rempli
             'password' => 'nullable|string|min:8|confirmed',
-            'role' => 'required|in:admin,user',
+            'role' => 'required|in:admin,gestionnaire,user',
         ]);
 
         $data = $request->only('name', 'email', 'role');
@@ -82,6 +98,11 @@ class UserController extends Controller
         // Optionnel: Empêcher la suppression du dernier administrateur ou de l'utilisateur connecté
         if (auth()->user()->id === $user->id) {
             return redirect()->route('admin.users.index')->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+        }
+
+        // 1. Empêcher la suppression d'un administrateur par un non-administrateur
+        if ($user->role === 'admin' && ! Gate::allows('update-user-role')) {
+            abort(403, 'Seul un administrateur peut supprimer un utilisateur avec le rôle administrateur.');
         }
 
         $user->delete();

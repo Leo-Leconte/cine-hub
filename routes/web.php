@@ -63,9 +63,9 @@ Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
     Route::resource('films', FilmController::class)->except(['index', 'show']);
 });
 
-Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
+// Les gestionnaires et les administrateurs peuvent gérer les utilisateurs
+Route::middleware(['auth', RoleMiddleware::class . ':gestionnaire,admin'])->group(function () {
     Route::prefix('admin/users')->name('admin.users.')->group(function () {
-
         // Liste des utilisateurs
         Route::get('/', [UserController::class, 'index'])->name('index');
 
@@ -76,6 +76,8 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
         // Édition
         Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
         Route::put('/{user}', [UserController::class, 'update'])->name('update');
+
+        // Suppression
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
     });
 });
