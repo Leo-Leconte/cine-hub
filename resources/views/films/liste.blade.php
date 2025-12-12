@@ -6,10 +6,12 @@
         </div>
 
         <div class="mb-6">
-            <a href="{{ route('films.create') }}"
-               class="inline-block px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
-                + Ajouter un film
-            </a>
+            @can('create', App\Models\Film::class)
+                <a href="{{ route('films.create') }}"
+                   class="inline-block px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                    + Ajouter un film
+                </a>
+            @endcan
         </div>
 
         <form action="{{ route('films.index') }}" method="GET">
