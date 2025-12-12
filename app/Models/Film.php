@@ -31,21 +31,38 @@ class Film extends Model
      */
     public function medias(): HasMany
     {
-        // J'ai besoin de spécifier 'media' au singulier ici, car ta table s'appelle 'media' car elle s'appelle pas medias donc laravel est lourd
         return $this->hasMany(Media::class, 'film_id', 'id');
-
-        // CORRECTION PLUS SIMPLE :
-        return $this->hasMany(Media::class, 'film_id');
-
-        // MAIS LA VRAIE CAUSE EST SOUVENT LA PIVOT TABLE DANS LE BELONGS-TO, ASSURONS-NOUS QUE MEDIA.PHP EST AUSSI CORRECT
-        // Si tu as utilisé le Modèle que je t'ai donné, c'est déjà bon.
     }
 
     /**
      * Accesseur pour obtenir l'affiche (le premier média associé)
      */
+    protected function getMediaByType(string $prefixeType): ?Media
+    {
+        // On cherche le premier média dont le 'type' commence par la chaîne donnée
+        return $this->medias()
+            ->where('type', 'like', $prefixeType . '%')
+            ->first();
+    }
+
+    /**
+     * Accesseur pour obtenir l'affiche (le premier média qui est une image).
+     * Utilisation dans les vues: $film->affiche
+     */
     public function getAfficheAttribute(): ?Media
     {
-        return $this->medias()->first();
+        // On cherche le premier type qui commence par 'image/'
+        return $this->getMediaByType('image/');
+    }
+
+    /**
+     * Accesseur pour obtenir la bande annonce (le premier média qui est une vidéo).
+     * Utilisation dans les vues: $film->bande_annonce
+     * C'est cette méthode que votre vue 'details' cherche !
+     */
+    public function getBandeAnnonceAttribute(): ?Media
+    {
+        // On cherche le premier type qui commence par 'video/'
+        return $this->getMediaByType('video/');
     }
 }
