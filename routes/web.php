@@ -75,18 +75,21 @@ Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
     Route::resource('films', FilmController::class)->except(['index', 'show']);
 });
 
-Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function () {
+// Les gestionnaires et les administrateurs peuvent gérer les utilisateurs
+Route::middleware(['auth', RoleMiddleware::class . ':gestionnaire,admin'])->group(function () {
     Route::prefix('admin/users')->name('admin.users.')->group(function () {
         // Liste des utilisateurs
-        Route::get('/', [UserController::class, 'index'])->name('index'); // admin.users.index
+        Route::get('/', [UserController::class, 'index'])->name('index');
 
         // Création
-        Route::get('/create', [UserController::class, 'create'])->name('create'); // admin.users.create
-        Route::post('/', [UserController::class, 'store'])->name('store'); // admin.users.store
+        Route::get('/create', [UserController::class, 'create'])->name('create');
+        Route::post('/', [UserController::class, 'store'])->name('store');
 
         // Édition
-        Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit'); // admin.users.edit
-        Route::put('/{user}', [UserController::class, 'update'])->name('update'); // admin.users.update
-        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy'); // admin.users.destroy
+        Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
+        Route::put('/{user}', [UserController::class, 'update'])->name('update');
+
+        // Suppression
+        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
     });
 });

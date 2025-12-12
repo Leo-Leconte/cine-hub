@@ -32,6 +32,12 @@ class AuthServiceProvider extends ServiceProvider
             return null;
         });
 
+        // Gate: update-user-role
+        Gate::define('update-user-role', function (User $user) {
+            // Seul l'administrateur peut modifier le champ 'role'
+            return $user->role === 'admin';
+        });
+
         // Gate: view-film (pour la route 'show')
         Gate::define('view-film', function (?User $user) {
             // Un utilisateur DOIT être connecté pour voir le détail du film
