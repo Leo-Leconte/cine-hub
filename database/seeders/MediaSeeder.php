@@ -14,7 +14,7 @@ class MediaSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('media')->truncate();
+        DB::table('medias')->truncate();
 
         $films = Film::all();
 

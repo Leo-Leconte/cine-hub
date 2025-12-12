@@ -43,7 +43,6 @@ class MediaFactory extends Factory
         }
 
         return [
-            'film_id' => Film::factory(),
             'type' => $type,
             'url' => $url,
             'description' => $description,
