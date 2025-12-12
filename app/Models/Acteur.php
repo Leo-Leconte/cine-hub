@@ -17,4 +17,5 @@ class Acteur extends Model
         return $this->belongsToMany(Film::class, 'participe')
             ->withPivot('role', 'note');
     }
+
 }
