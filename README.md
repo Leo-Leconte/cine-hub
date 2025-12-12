@@ -54,3 +54,12 @@ Le but de ce projet est de faire une application web qui permet de gérer des fi
 | Léo Leconte       | Création d'une gate, gestion des rôles et perms (middleware)         | #34 #35        |
 | Maxence Lawniczak | Gestion des utilisateurs                                             | #37            |
 | Nahel Delille     | Adaptation des tables existantes et création de la table commentaire | #33            |
+
+
+### Jalon 5 : Base de données CinéHub
+| Membre            | Tâches                               | Ticket en lien |
+|-------------------|--------------------------------------|----------------|
+| Shun Lembrez      | Gestion commentaires                 | #44            |
+| Léo Leconte       | Base de données                      | #38            |
+| Maxence Lawniczak | Gestion des médias                   | #37            |
+| Nahel Delille     | Base de données , Gérer vues acteurs | #38 #43        |

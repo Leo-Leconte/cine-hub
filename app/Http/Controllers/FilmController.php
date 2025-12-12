@@ -205,12 +205,19 @@ class FilmController extends Controller
 
     }
 
+    // App/Http/Controllers/FilmController.php
+
     public function show(Film $film)
     {
+        // Chargement anticipé des relations :
+        // 'genres', 'acteurs' et 'commentaires' (avec l'utilisateur associé)
+        $film->load('genres', 'acteurs', 'commentaires.user');
+
+        // Assurez-vous que l'autorisation est correcte
         Gate::authorize('view', $film);
+
         return view('films.details', [
             'film' => $film
         ]);
-
     }
 }
