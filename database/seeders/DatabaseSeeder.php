@@ -14,12 +14,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(UserSeeder::class);
         $this->call(FilmSeeder::class);
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-
+        $this->call(GenreSeeder::class);
+        $this->call(ActeurSeeder::class);
+        $this->call(FilmGenreSeeder::class);
+        $this->call(ParticipeSeeder::class);
     }
 }
