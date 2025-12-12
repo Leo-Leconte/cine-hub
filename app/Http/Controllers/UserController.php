@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Gate;
 
@@ -65,10 +66,13 @@ class UserController extends Controller
     // Met à jour l'utilisateur
     public function update(Request $request, User $user)
     {
-        // On vérifie si le rôle soumis est différent du rôle actuel de l'utilisateur
+        $currentUser = auth()->user();
+        if ($currentUser) {
+            Log::warning('Tentative de modification par l\'utilisateur ID: ' . $currentUser->id . ' avec le rôle: ' . $currentUser->role);
+        }
+
         if ($request->role !== $user->role) {
-            // Si le rôle change ET l'utilisateur connecté n'est PAS un admin (utilise notre Gate)
-            if (! Gate::allows('update-user-role')) {
+            if ( Gate::allows('update-user-role')) {
                 abort(403, 'Seul un administrateur peut modifier le rôle des utilisateurs.');
             }
         }
