@@ -41,4 +41,15 @@ class Film extends Model
     {
         return $this->medias()->first();
     }
+
+    public function genres()
+    {
+        return $this->belongsToMany(Genre::class, 'film_genre');
+    }
+
+    public function acteurs()
+    {
+        return $this->belongsToMany(Acteur::class, 'participe')
+            ->withPivot('role', 'note');
+    }
 }

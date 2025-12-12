@@ -14,10 +14,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(UserSeeder::class);
+        $this->call(GenreSeeder::class);
+        $this->call(ActeurSeeder::class);
         $this->call(FilmSeeder::class);
-
         $this->call(MediaSeeder::class);
-
-
+        $this->call(FilmGenreSeeder::class);
+        $this->call(ParticipeSeeder::class);
     }
 }
