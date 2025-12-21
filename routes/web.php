@@ -116,7 +116,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile/commentaires', [CommentaireController::class, 'mesCommentaires'])->name('profile.commentaires');
     Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])->name('commentaires.edit');
     Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])->name('commentaires.update');
     Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.destroy');

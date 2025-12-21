@@ -34,9 +34,10 @@ class CommentaireController extends Controller
             'film_id' => $film->id,
         ]);
 
-        return redirect()->route('films.details', $film)
+        return redirect()->route('films.show', $film)
             ->with('success', 'Votre commentaire a été soumis et est en attente de validation.');
     }
+
     public function index()
     {
         $commentaires = Commentaire::with(['user', 'film'])
@@ -62,15 +63,6 @@ class CommentaireController extends Controller
         return redirect()->route('admin.commentaires.index')
             ->with('success', 'Commentaire supprimé avec succès.');
     }
-    public function mesCommentaires()
-    {
-        $commentaires = Commentaire::with('film')
-            ->where('user_id', Auth::id())
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        return view('profile.commentaires', compact('commentaires'));
-    }
 
     public function edit(Commentaire $commentaire)
     {
@@ -94,7 +86,7 @@ class CommentaireController extends Controller
 
         $commentaire->update(array_merge($validated, ['statut' => 'en_attente']));
 
-        return redirect()->route('profile.commentaires')
+        return redirect()->route('profile.show')
             ->with('success', 'Commentaire modifié et soumis à validation.');
     }
 
@@ -105,8 +97,7 @@ class CommentaireController extends Controller
         }
         $commentaire->delete();
 
-        return redirect()->route('profile.commentaires')
+        return redirect()->route('profile.show')
             ->with('success', 'Commentaire supprimé.');
     }
-
 }
