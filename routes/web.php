@@ -108,3 +108,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/films/{film}/commentaires', [CommentaireController::class, 'store'])
         ->name('commentaires.store');
 });
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/commentaires', [CommentaireController::class, 'index'])->name('commentaires.index');
+    Route::patch('/commentaires/{commentaire}/valider', [CommentaireController::class, 'valider'])->name('commentaires.valider');
+    Route::patch('/commentaires/{commentaire}/supprimer', [CommentaireController::class, 'supprimer'])->name('commentaires.supprimer');
+});
+

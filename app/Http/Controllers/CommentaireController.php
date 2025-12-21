@@ -37,4 +37,30 @@ class CommentaireController extends Controller
         return redirect()->route('films.details', $film)
             ->with('success', 'Votre commentaire a été soumis et est en attente de validation.');
     }
+    public function index()
+    {
+        $commentaires = Commentaire::with(['user', 'film'])
+            ->where('statut', 'en_attente')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('admin.commentaires.index', compact('commentaires'));
+    }
+
+    public function valider(Commentaire $commentaire)
+    {
+        $commentaire->update(['statut' => 'validé']);
+
+        return redirect()->route('admin.commentaires.index')
+            ->with('success', 'Commentaire validé avec succès.');
+    }
+
+    public function supprimer(Commentaire $commentaire)
+    {
+        $commentaire->update(['statut' => 'supprimé']);
+
+        return redirect()->route('admin.commentaires.index')
+            ->with('success', 'Commentaire supprimé avec succès.');
+    }
+
 }
