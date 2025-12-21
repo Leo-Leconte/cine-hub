@@ -15,7 +15,8 @@ class Acteur extends Model
     public function films()
     {
         return $this->belongsToMany(Film::class, 'participe')
-            ->withPivot('role', 'note');
+            ->withPivot('role', 'note')
+            ->withTimestamps();
     }
 
 }

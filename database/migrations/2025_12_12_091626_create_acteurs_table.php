@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('acteurs', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
+            $table->string('prenom');
             $table->date('date_naissance')->nullable();
             $table->text('biographie')->nullable();
+            $table->string('image')->nullable(); // Potentiellement pour l'URL
             $table->timestamps();
         });
     }
