@@ -208,9 +208,13 @@ class FilmController extends Controller
     public function show(Film $film)
     {
         Gate::authorize('view', $film);
+
+        // Charger les acteurs pour éviter tout problème
+        $film->load('acteurs');
+
         return view('films.details', [
             'film' => $film
         ]);
-
     }
+
 }
