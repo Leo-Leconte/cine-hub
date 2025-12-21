@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\FilmController;
@@ -42,6 +43,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
 
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
+
+    //les user authentifier peuvent voir les acteurs en details
+    Route::get('/acteurs/{acteur}', [ActeurController::class, 'show'])->name('acteurs.show');
 });
 
 

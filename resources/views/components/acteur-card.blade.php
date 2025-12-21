@@ -1,10 +1,11 @@
 @props(['acteur'])
 
 <div class="p-4 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm bg-white dark:bg-gray-800 hover:shadow-md transition flex flex-col gap-2">
-    {{-- Nom de l'acteur --}}
-    <span class="text-lg md:text-xl font-bold text-gray-900 dark:text-gray-100 truncate">
+    {{-- Nom de l'acteur cliquable --}}
+    <a href="{{ route('acteurs.show', $acteur->id) }}"
+       class="text-lg md:text-xl font-bold text-indigo-500 dark:text-indigo-400 truncate hover:underline">
         {{ $acteur->nom }}
-    </span>
+    </a>
 
     {{-- Rôle --}}
     <p class="text-gray-800 dark:text-gray-200">

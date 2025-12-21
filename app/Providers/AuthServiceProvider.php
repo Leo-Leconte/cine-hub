@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Acteur;
 use App\Models\Film;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -15,6 +16,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
+        Acteur::class => \App\Policies\ActeurPolicy::class,
         Film::class => \App\Policies\FilmPolicy::class
     ];
 

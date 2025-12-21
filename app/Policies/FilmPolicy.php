@@ -45,7 +45,8 @@ class FilmPolicy
      */
     public function create(User $user): bool
     {
-        return in_array($user->role, ['controleur']);
+        // Seuls les gestionnaires peuvent créer un film
+        return $user->role === 'gestionnaire';
     }
 
     /**
@@ -53,7 +54,8 @@ class FilmPolicy
      */
     public function update(User $user, Film $film): bool
     {
-        return in_array($user->role, ['controleur']);
+        // Seuls les gestionnaires peuvent modifier un film
+        return $user->role === 'gestionnaire';
     }
 
     /**
@@ -61,6 +63,7 @@ class FilmPolicy
      */
     public function delete(User $user, Film $film): bool
     {
-        return in_array($user->role, ['controleur']);
+        // Seuls les gestionnaires peuvent supprimer un film
+        return $user->role === 'gestionnaire';
     }
 }
