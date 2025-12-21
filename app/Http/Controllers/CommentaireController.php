@@ -12,15 +12,23 @@ class CommentaireController extends Controller
     public function store(Request $request, Film $film)
     {
         $validated = $request->validate([
-            'contenu' => 'required|string|min:10|max:1000',
+            'titre' => 'required|string|min:3|max:100',
+            'content' => 'required|string|min:10|max:1000',
+            'note' => 'required|numeric|min:0|max:5',
         ], [
-            'contenu.required' => 'Le commentaire est obligatoire.',
-            'contenu.min' => 'Le commentaire doit contenir au moins 10 caractères.',
-            'contenu.max' => 'Le commentaire ne peut pas dépasser 1000 caractères.',
+            'titre.required' => 'Le titre est obligatoire.',
+            'titre.min' => 'Le titre doit contenir au moins 3 caractères.',
+            'content.required' => 'Le commentaire est obligatoire.',
+            'content.min' => 'Le commentaire doit contenir au moins 10 caractères.',
+            'note.required' => 'La note est obligatoire.',
+            'note.min' => 'La note doit être entre 0 et 5.',
+            'note.max' => 'La note doit être entre 0 et 5.',
         ]);
 
         Commentaire::create([
-            'contenu' => $validated['contenu'],
+            'titre' => $validated['titre'],
+            'content' => $validated['content'],
+            'note' => $validated['note'],
             'statut' => 'en_attente',
             'user_id' => Auth::id(),
             'film_id' => $film->id,

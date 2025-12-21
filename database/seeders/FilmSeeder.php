@@ -15,14 +15,14 @@ class FilmSeeder extends Seeder
 
         $users = User::all();
 
-        // Ajouter un commentaire aléatoire pour chaque film par un utilisateur aléatoire
         foreach ($films as $film) {
             Commentaire::create([
                 'user_id' => $users->random()->id,
                 'film_id' => $film->id,
-                'content' => 'Super film !', // Correction ici
-                'note' => rand(1, 5),        // si note existe
-                'statut' => 'valide',        // si statut existe
+                'titre' => 'Mon avis sur ce film',
+                'content' => 'Super film !',
+                'note' => rand(1, 5) + (rand(0, 1) * 0.5),
+                'statut' => 'validé',
             ]);
         }
     }

@@ -1,4 +1,4 @@
-@props(['commentaire'])
+@props(['commentaire', 'showStatus' => false])
 
 <div class="bg-white dark:bg-gray-700 rounded-lg shadow p-4 mb-4">
     <div class="flex items-start justify-between">
@@ -15,18 +15,22 @@
                 </p>
             </div>
         </div>
-        @if(isset($showStatus) && $showStatus)
-            <span class="px-2 py-1 text-xs rounded-full
-                @if($commentaire->statut === 'valide') bg-green-100 text-green-800
-                @elseif($commentaire->statut === 'en_attente') bg-yellow-100 text-yellow-800
-                @else bg-red-100 text-red-800
-                @endif">
-                {{ ucfirst(str_replace('_', ' ', $commentaire->statut)) }}
-            </span>
-        @endif
+        <div class="flex items-center space-x-2">
+            <span class="text-yellow-500">★ {{ number_format($commentaire->note, 1) }}/5</span>
+            @if($showStatus)
+                <span class="px-2 py-1 text-xs rounded-full
+                    @if($commentaire->statut === 'validé') bg-green-100 text-green-800
+                    @elseif($commentaire->statut === 'en_attente') bg-yellow-100 text-yellow-800
+                    @else bg-red-100 text-red-800
+                    @endif">
+                    {{ ucfirst(str_replace('_', ' ', $commentaire->statut)) }}
+                </span>
+            @endif
+        </div>
     </div>
-    <p class="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
-        {{ $commentaire->contenu }}
+    <h4 class="mt-3 font-semibold text-gray-800 dark:text-gray-200">{{ $commentaire->titre }}</h4>
+    <p class="mt-1 text-gray-600 dark:text-gray-300 leading-relaxed">
+        {{ $commentaire->content }}
     </p>
     {{ $slot }}
 </div>

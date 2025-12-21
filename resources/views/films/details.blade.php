@@ -87,36 +87,54 @@
         @auth
             <form action="{{ route('commentaires.store', $film) }}" method="POST" class="mb-8">
                 @csrf
-                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                    <label for="contenu" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Ajouter un commentaire
-                    </label>
-                    <textarea
-                        name="contenu"
-                        id="contenu"
-                        rows="4"
-                        required
-                        class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Votre commentaire..."
-                    >{{ old('contenu') }}</textarea>
-                    @error('contenu')
-                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 space-y-4">
+                    <div>
+                        <label for="titre" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Titre
+                        </label>
+                        <input type="text" name="titre" id="titre" required
+                               class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                               value="{{ old('titre') }}" placeholder="Titre de votre avis">
+                        @error('titre')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div>
+                        <label for="note" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Note
+                        </label>
+                        <select name="note" id="note" required
+                                class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                            <option value="">Sélectionner une note</option>
+                            @for($i = 0; $i <= 5; $i += 0.5)
+                                <option value="{{ $i }}" {{ old('note') == $i ? 'selected' : '' }}>{{ $i }}/5</option>
+                            @endfor
+                        </select>
+                        @error('note')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div>
+                        <label for="content" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Commentaire
+                        </label>
+                        <textarea name="content" id="content" rows="4" required
+                                  class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+                                  placeholder="Votre commentaire...">{{ old('content') }}</textarea>
+                        @error('content')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
                     <button type="submit"
-                            class="mt-3 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
                         Soumettre le commentaire
                     </button>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
                         Votre commentaire sera visible après validation.
                     </p>
                 </div>
             </form>
-        @else
-            <p class="mb-6 text-gray-600 dark:text-gray-400">
-                <a href="{{ route('login') }}" class="text-blue-600 hover:underline">Connectez-vous</a> pour laisser un commentaire.
-            </p>
         @endauth
-
 
         <div class="mt-8 text-center">
             <a href="{{ route('films.index') }}"
