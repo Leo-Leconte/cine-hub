@@ -40,13 +40,15 @@ class CommentaireController extends Controller
 
     public function index()
     {
-        $commentaires = Commentaire::with(['user', 'film'])
+        $users = \App\Models\User::paginate(10);
+        $commentairesEnAttente = Commentaire::with(['user', 'film'])
             ->where('statut', 'en_attente')
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('admin.commentaires.index', compact('commentaires'));
+        return view('admin.index', compact('users', 'commentairesEnAttente'));
     }
+
 
     public function valider(Commentaire $commentaire)
     {

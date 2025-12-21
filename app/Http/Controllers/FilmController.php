@@ -192,12 +192,15 @@ class FilmController extends Controller
     {
         Gate::authorize('view', $film);
 
-        // Charger les acteurs pour éviter tout problème
-        $film->load('acteurs');
+        // Charger les acteurs et les commentaires validés
+        $film->load(['acteurs', 'commentaires' => function ($query) {
+            $query->where('statut', 'validé')->with('user')->latest();
+        }]);
 
         return view('films.details', [
             'film' => $film
         ]);
     }
+
 
 }
