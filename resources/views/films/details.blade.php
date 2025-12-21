@@ -84,6 +84,39 @@
             @endif
         </div>
 
+        @auth
+            <form action="{{ route('commentaires.store', $film) }}" method="POST" class="mb-8">
+                @csrf
+                <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                    <label for="contenu" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Ajouter un commentaire
+                    </label>
+                    <textarea
+                        name="contenu"
+                        id="contenu"
+                        rows="4"
+                        required
+                        class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Votre commentaire..."
+                    >{{ old('contenu') }}</textarea>
+                    @error('contenu')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                    <button type="submit"
+                            class="mt-3 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                        Soumettre le commentaire
+                    </button>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                        Votre commentaire sera visible après validation.
+                    </p>
+                </div>
+            </form>
+        @else
+            <p class="mb-6 text-gray-600 dark:text-gray-400">
+                <a href="{{ route('login') }}" class="text-blue-600 hover:underline">Connectez-vous</a> pour laisser un commentaire.
+            </p>
+        @endauth
+
 
         <div class="mt-8 text-center">
             <a href="{{ route('films.index') }}"
