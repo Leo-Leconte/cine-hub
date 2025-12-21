@@ -25,18 +25,24 @@ class CommentaireController extends Controller
             'note.max' => 'La note doit être entre 0 et 5.',
         ]);
 
+        $statut = auth()->user()->role === 'admin' ? 'validé' : 'en_attente';
+
         Commentaire::create([
             'titre' => $validated['titre'],
             'content' => $validated['content'],
             'note' => $validated['note'],
-            'statut' => 'en_attente',
+            'statut' => $statut,
             'user_id' => Auth::id(),
             'film_id' => $film->id,
         ]);
 
-        return redirect()->route('films.show', $film)
-            ->with('success', 'Votre commentaire a été soumis et est en attente de validation.');
+        $message = $statut === 'validé'
+            ? 'Commentaire publié avec succès.'
+            : 'Votre commentaire a été soumis et est en attente de validation.';
+
+        return redirect()->route('films.show', $film)->with('success', $message);
     }
+
 
     public function index()
     {

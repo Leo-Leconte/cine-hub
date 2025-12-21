@@ -21,7 +21,7 @@ class FilmSeeder extends Seeder
                 'film_id' => $film->id,
                 'titre' => 'Mon avis sur ce film',
                 'content' => 'Super film !',
-                'note' => rand(1, 5) + (rand(0, 1) * 0.5),
+                'note' => rand(1, 5),
                 'statut' => 'validé',
             ]);
         }
