@@ -46,6 +46,25 @@
             </div>
         </div>
 
+        {{-- SECTION ACTEURS --}}
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                Acteurs
+            </h2>
+
+            @if($film->acteurs->isEmpty())
+                <p class="text-gray-600 dark:text-gray-400 italic">
+                    Aucun acteur associé à ce film.
+                </p>
+            @else
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @foreach($film->acteurs as $acteur)
+                        <x-acteur-card :acteur="$acteur" />
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
         <div class="mt-8 text-center">
             <a href="{{ route('films.index') }}"
                class="inline-flex items-center justify-center border align-middle select-none font-sans font-medium text-center transition-all ease-in disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed focus:shadow-none text-base py-3 px-6 shadow-md bg-stone-700 text-white hover:bg-stone-800 duration-150 rounded-lg hover:shadow-lg"
