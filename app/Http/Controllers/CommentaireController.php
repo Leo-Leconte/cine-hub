@@ -100,12 +100,15 @@ class CommentaireController extends Controller
 
     public function destroy(Commentaire $commentaire)
     {
-        if ($commentaire->user_id !== Auth::id()) {
+        // Vérifier que l'utilisateur est admin ou propriétaire
+        if (auth()->user()->role !== 'admin' && auth()->id() !== $commentaire->user_id) {
             abort(403);
         }
+
+        $film = $commentaire->film;
         $commentaire->delete();
 
-        return redirect()->route('profile.show')
-            ->with('success', 'Commentaire supprimé.');
+        return redirect()->back()->with('success', 'Commentaire supprimé avec succès.');
     }
+
 }

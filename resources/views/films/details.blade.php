@@ -78,7 +78,24 @@
             @else
                 <div class="space-y-4">
                     @foreach($film->commentaires->where('statut', 'validé') as $commentaire)
-                        <x-commentaire-card :commentaire="$commentaire" />
+                        <div class="relative">
+                            <x-commentaire-card :commentaire="$commentaire" />
+
+                            @auth
+                                @if(auth()->user()->role === 'admin' || auth()->id() === $commentaire->user_id)
+                                    <form action="{{ route('commentaires.destroy', $commentaire) }}" method="POST"
+                                          class="absolute top-2 right-2"
+                                          onsubmit="return confirm('Supprimer ce commentaire ?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                                class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-sm font-medium transition">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                @endif
+                            @endauth
+                        </div>
                     @endforeach
                 </div>
             @endif
