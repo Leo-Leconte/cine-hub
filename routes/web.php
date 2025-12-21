@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -101,4 +102,9 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
         Route::put('/{user}', [UserController::class, 'update'])->name('update'); // admin.users.update
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy'); // admin.users.destroy
     });
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/films/{film}/commentaires', [CommentaireController::class, 'store'])
+        ->name('commentaires.store');
 });
