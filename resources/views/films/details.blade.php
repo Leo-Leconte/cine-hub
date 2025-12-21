@@ -71,20 +71,20 @@
                 Commentaires
             </h2>
 
-            @if($film->commentaires->where('statut', 'valide')->isEmpty())
+            @if($film->commentaires->where('statut', 'validé')->isEmpty())
                 <p class="text-gray-600 dark:text-gray-400 italic">
                     Aucun commentaire pour ce film.
                 </p>
             @else
                 <div class="space-y-4">
-                    @foreach($film->commentaires->where('statut', 'valide') as $commentaire)
+                    @foreach($film->commentaires->where('statut', 'validé') as $commentaire)
                         <x-commentaire-card :commentaire="$commentaire" />
                     @endforeach
                 </div>
             @endif
         </div>
 
-        @auth
+    @auth
             <form action="{{ route('commentaires.store', $film) }}" method="POST" class="mb-8">
                 @csrf
                 <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 space-y-4">
