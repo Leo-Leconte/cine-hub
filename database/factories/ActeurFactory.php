@@ -18,6 +18,7 @@ class ActeurFactory extends Factory
     {
         return [
             'nom' => $this->faker->name(),
+            'prenom' => fake()->firstName(),
             'date_naissance' => $this->faker->date(),
             'biographie' => $this->faker->paragraph(),
         ];
