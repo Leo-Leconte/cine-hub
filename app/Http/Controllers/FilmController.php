@@ -77,9 +77,9 @@ class FilmController extends Controller
 
     public function store(Request $request)
     {
-        // Vérifie si l'utilisateur a la permission de stocker (créer) via le Gate
         Gate::authorize('create', Film::class);
-        // Validation des données
+
+        // Validation
         $request->validate([
             'titre' => 'required|string|max:255',
             'date_sortie' => 'required|date',
@@ -87,40 +87,32 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'required|numeric|min:0|max:5',
             'media' => 'nullable|url',
-        ],
-            [
-                // Messages génériques
-                '*.required' => 'Le champ :attribute est obligatoire.',
-                '*.integer' => 'Le champ :attribute doit être un nombre entier.',
-                '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
-                '*.numeric' => 'Le champ :attribute doit être un nombre.',
-                '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
-                '*.min' => 'Le champ :attribute doit être au moins de :min.',
-
-                //Message spécifique
-                'date_sortie.required' => 'La date de sortie est obligatoire.',
-                'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
-
-                'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
-
-                'note.min' => 'La note doit être supérieure ou égale à :min.',
-                'note.max' => 'La note ne peut pas dépasser :max.',
-
-                'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
-            ]
-        );
-
-        // Création du film
-        Film::create([
-            'titre' => $request->input('titre'),
-            'date_sortie' => $request->input('date_sortie'),
-            'synopsis' => $request->input('synopsis'),
-            'duree' => $request->input('duree'),
-            'note' => $request->input('note'),
-            'media' => $request->input('media'),
+        ], [
+            '*.required' => 'Le champ :attribute est obligatoire.',
+            '*.integer' => 'Le champ :attribute doit être un nombre entier.',
+            '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
+            '*.numeric' => 'Le champ :attribute doit être un nombre.',
+            '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
+            '*.min' => 'Le champ :attribute doit être au moins de :min.',
+            'date_sortie.required' => 'La date de sortie est obligatoire.',
+            'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
+            'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
+            'note.min' => 'La note doit être supérieure ou égale à :min.',
+            'note.max' => 'La note ne peut pas dépasser :max.',
+            'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
         ]);
 
-        // Redirection AVEC message de succès
+        // Création du film et récupération de l'objet créé
+        $film = Film::create($request->only(['titre', 'date_sortie', 'synopsis', 'duree', 'note', 'media']));
+
+        // Si un acteur a été sélectionné, on l’attache
+        if ($request->filled('new_acteur_id')) {
+            $film->acteurs()->attach($request->new_acteur_id, [
+                'role' => $request->new_acteur_role ?? '',
+                'note' => $request->new_acteur_note ?? 0,
+            ]);
+        }
+
         return redirect()->route('films.index')->with('success', 'Le film a été créé avec succès.');
     }
 
