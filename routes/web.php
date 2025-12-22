@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
@@ -102,3 +103,20 @@ Route::middleware(['auth', RoleMiddleware::class . ':admin'])->group(function ()
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy'); // admin.users.destroy
     });
 });
+
+// Commentaires utilisateur
+Route::middleware('auth')->group(function () {
+    Route::post('/films/{film}/commentaires', [CommentaireController::class, 'store'])->name('commentaires.store');
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.destroy');
+});
+
+// Routes admin commentaires
+Route::middleware(['auth', RoleMiddleware::class . ':admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/commentaires', [CommentaireController::class, 'index'])->name('commentaires.index');
+    Route::patch('/commentaires/{commentaire}/valider', [CommentaireController::class, 'valider'])->name('commentaires.valider');
+    Route::patch('/commentaires/{commentaire}/supprimer', [CommentaireController::class, 'supprimer'])->name('commentaires.supprimer');
+});
+
+

@@ -2,18 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Commentaire;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-    // Affiche la liste des utilisateurs
     public function index()
     {
+        // Vérification simple du rôle admin au lieu de Gate
+        if (auth()->user()->role !== 'admin') {
+            abort(403);
+        }
+
         $users = User::paginate(10);
-        return view('admin.index', compact('users'));
+        $commentairesEnAttente = \App\Models\Commentaire::where('statut', 'en_attente')
+            ->with(['user', 'film'])
+            ->latest()
+            ->get();
+
+        return view('admin.index', compact('users', 'commentairesEnAttente'));
     }
 
     // Affiche le formulaire de création
