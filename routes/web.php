@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\FilmController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\MediaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\RoleMiddleware;
 
@@ -41,6 +44,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
 
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
+
+    //les user authentifier peuvent voir les acteurs en details
+    Route::get('/acteurs/{acteur}', [ActeurController::class, 'show'])->name('acteurs.show');
 });
 
 
@@ -71,6 +77,13 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:gestionnaire'])->group(function () {
 
+    // --- DÉBUT MODIFICATION POUR LA GESTION DES MÉDIAS (Partie 1.1) ---
+    // Les gestionnaires ont le droit d'uploader et de supprimer les médias associés aux films
+    Route::prefix('medias')->group(function () {
+        Route::post('/upload', [MediaController::class, 'upload'])->name('medias.upload');
+        Route::delete('/{id}', [MediaController::class, 'delete'])->name('medias.delete');
+    });
+
     // Utilisation de Route::resource pour générer toutes les routes de CRUD
     Route::resource('films', FilmController::class)->except(['index', 'show']);
 });
@@ -93,3 +106,20 @@ Route::middleware(['auth', RoleMiddleware::class . ':gestionnaire,admin'])->grou
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
     });
 });
+
+// Commentaires utilisateur
+Route::middleware('auth')->group(function () {
+    Route::post('/films/{film}/commentaires', [CommentaireController::class, 'store'])->name('commentaires.store');
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])->name('commentaires.destroy');
+});
+
+// Routes admin commentaires
+Route::middleware(['auth', RoleMiddleware::class . ':admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/commentaires', [CommentaireController::class, 'index'])->name('commentaires.index');
+    Route::patch('/commentaires/{commentaire}/valider', [CommentaireController::class, 'valider'])->name('commentaires.valider');
+    Route::patch('/commentaires/{commentaire}/supprimer', [CommentaireController::class, 'supprimer'])->name('commentaires.supprimer');
+});
+
+

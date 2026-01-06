@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Commentaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,12 @@ class ProfileController extends Controller
      */
     public function show()
     {
-        return view('users.show');
+        $commentaires = Commentaire::with('film')
+            ->where('user_id', Auth::id())
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('users.show', compact('commentaires'));
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Acteur;
 use App\Models\Film;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -69,17 +70,16 @@ class FilmController extends Controller
     //ICI POUR CREER UN FILM
     public function create()
     {
-        // Vérifie si l'utilisateur a la permission de créer via le Gate
         Gate::authorize('create', Film::class);
-        // Affiche le formulaire de création d'un film
-        return view('films.create');
+        $acteurs = Acteur::all();
+        return view('films.create', compact('acteurs'));
     }
 
     public function store(Request $request)
     {
-        // Vérifie si l'utilisateur a la permission de stocker (créer) via le Gate
         Gate::authorize('create', Film::class);
-        // Validation des données
+
+        // Validation
         $request->validate([
             'titre' => 'required|string|max:255',
             'date_sortie' => 'required|date',
@@ -87,40 +87,32 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'required|numeric|min:0|max:5',
             'media' => 'nullable|url',
-        ],
-            [
-                // Messages génériques
-                '*.required' => 'Le champ :attribute est obligatoire.',
-                '*.integer' => 'Le champ :attribute doit être un nombre entier.',
-                '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
-                '*.numeric' => 'Le champ :attribute doit être un nombre.',
-                '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
-                '*.min' => 'Le champ :attribute doit être au moins de :min.',
-
-                //Message spécifique
-                'date_sortie.required' => 'La date de sortie est obligatoire.',
-                'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
-
-                'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
-
-                'note.min' => 'La note doit être supérieure ou égale à :min.',
-                'note.max' => 'La note ne peut pas dépasser :max.',
-
-                'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
-            ]
-        );
-
-        // Création du film
-        Film::create([
-            'titre' => $request->input('titre'),
-            'date_sortie' => $request->input('date_sortie'),
-            'synopsis' => $request->input('synopsis'),
-            'duree' => $request->input('duree'),
-            'note' => $request->input('note'),
-            'media' => $request->input('media'),
+        ], [
+            '*.required' => 'Le champ :attribute est obligatoire.',
+            '*.integer' => 'Le champ :attribute doit être un nombre entier.',
+            '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
+            '*.numeric' => 'Le champ :attribute doit être un nombre.',
+            '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
+            '*.min' => 'Le champ :attribute doit être au moins de :min.',
+            'date_sortie.required' => 'La date de sortie est obligatoire.',
+            'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
+            'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
+            'note.min' => 'La note doit être supérieure ou égale à :min.',
+            'note.max' => 'La note ne peut pas dépasser :max.',
+            'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
         ]);
 
-        // Redirection AVEC message de succès
+        // Création du film et récupération de l'objet créé
+        $film = Film::create($request->only(['titre', 'date_sortie', 'synopsis', 'duree', 'note', 'media']));
+
+        // Si un acteur a été sélectionné, on l’attache
+        if ($request->filled('new_acteur_id')) {
+            $film->acteurs()->attach($request->new_acteur_id, [
+                'role' => $request->new_acteur_role ?? '',
+                'note' => $request->new_acteur_note ?? 0,
+            ]);
+        }
+
         return redirect()->route('films.index')->with('success', 'Le film a été créé avec succès.');
     }
 
@@ -128,14 +120,18 @@ class FilmController extends Controller
     public function edit($id)
     {
         $film = Film::findOrFail($id);
-        // Vérifie si l'utilisateur a la permission de modifier via le Gate
         Gate::authorize('update', $film);
-        return view('films.edit', compact('film'));
+        $film->load('acteurs');
+        $acteurs = Acteur::all();
+        return view('films.edit', compact('film', 'acteurs'));
     }
 
     public function update(Request $request, $id)
     {
-        // Validation des données
+        $film = Film::findOrFail($id);
+        Gate::authorize('update', $film);
+
+        // Validation des champs classiques
         $request->validate([
             'titre' => 'required|string|max:255',
             'date_sortie' => 'required|date',
@@ -143,48 +139,35 @@ class FilmController extends Controller
             'duree' => 'required|integer|min:1',
             'note' => 'required|numeric|min:0|max:5',
             'media' => 'nullable|url',
-        ],
-            [
-                // Messages génériques
-                '*.required' => 'Le champ :attribute est obligatoire.',
-                '*.integer' => 'Le champ :attribute doit être un nombre entier.',
-                '*.string' => 'Le champ :attribute doit être une chaîne de caractères.',
-                '*.numeric' => 'Le champ :attribute doit être un nombre.',
-                '*.max' => 'Le champ :attribute ne doit pas dépasser :max caractères ou valeur.',
-                '*.min' => 'Le champ :attribute doit être au moins de :min.',
-
-                //Message spécifique
-                'date_sortie.required' => 'La date de sortie est obligatoire.',
-                'date_sortie.date' => 'La date de sortie doit être une date valide (AAAA-MM-JJ).',
-
-                'media.url' => 'L\'adresse (URL) de l\'affiche doit être un lien valide.',
-
-                'note.min' => 'La note doit être supérieure ou égale à :min.',
-                'note.max' => 'La note ne peut pas dépasser :max.',
-
-                'duree.min' => 'La durée doit être d\'au moins :min minute(s).',
-            ]
-        );
-
-        // Récupération du film
-        $film = Film::findOrFail($id);
-
-        // Vérifie si l'utilisateur a la permission de modifier via le Gate
-        Gate::authorize('update', $film);
-
-        // Mise à jour des champs
-        $film->update([
-            'titre' => $request->input('titre'),
-            'date_sortie' => $request->input('date_sortie'),
-            'synopsis' => $request->input('synopsis'),
-            'duree' => $request->input('duree'),
-            'note' => $request->input('note'),
-            'media' => $request->input('media'),
         ]);
 
-        // Redirection avec message de succès
+        $film->update($request->only(['titre','date_sortie','synopsis','duree','note','media']));
+
+        // acteur existant
+        if($request->has('acteurs')){
+            foreach($request->acteurs as $acteurId => $data){
+                if(isset($data['delete']) && $data['delete']){
+                    $film->acteurs()->detach($acteurId);
+                } else {
+                    $film->acteurs()->updateExistingPivot($acteurId, [
+                        'role' => $data['role'] ?? '',
+                        'note' => $data['note'] ?? 0
+                    ]);
+                }
+            }
+        }
+
+        // nouvel acteur
+        if($request->filled('new_acteur_id')){
+            $film->acteurs()->attach($request->new_acteur_id, [
+                'role' => $request->new_acteur_role ?? '',
+                'note' => $request->new_acteur_note ?? 0
+            ]);
+        }
+
         return redirect()->route('films.index')->with('success', 'Film mis à jour avec succès.');
     }
+
 
     //ICI SUPPRIMER UN FILM
     public function destroy($id)
@@ -208,9 +191,16 @@ class FilmController extends Controller
     public function show(Film $film)
     {
         Gate::authorize('view', $film);
+
+        // Charger les acteurs et les commentaires validés
+        $film->load(['acteurs', 'commentaires' => function ($query) {
+            $query->where('statut', 'validé')->with('user')->latest();
+        }]);
+
         return view('films.details', [
             'film' => $film
         ]);
-
     }
+
+
 }

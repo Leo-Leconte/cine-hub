@@ -15,13 +15,13 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(\App\Models\User::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(\App\Models\Film::class)->constrained()->onDelete('cascade');
+            $table->string('titre');
             $table->text('content');
             $table->decimal('note', 2, 1); // note entre 0 et 5
-            $table->enum('statut', ['valide', 'en_attente', 'supprime'])->default('en_attente');
+            $table->enum('statut', ['validé', 'en_attente', 'supprimé'])->default('en_attente');
             $table->timestamps();
         });
     }
-
 
     /**
      * Reverse the migrations.
